@@ -1,0 +1,13 @@
+{
+  "permissions": {
+    "allow": [
+      "PowerShell(Start-Process \"E:\\\\AI\\\\cc_first\\\\pomodoro-app\\\\pomodoro.html\")",
+      "PowerShell(python -c \"import flask; print\\(flask.__version__\\)\")",
+      "PowerShell(pip install *)",
+      "PowerShell(Get-Command *)",
+      "PowerShell(python -c \"print\\('hello'\\)\")",
+      "PowerShell(python3.exe --version)",
+      "PowerShell(npm *)"
+    ]
+  }
+}

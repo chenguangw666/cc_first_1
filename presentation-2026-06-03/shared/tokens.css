@@ -1,0 +1,139 @@
+/* =====================================
+   学术PPT主题 — 暗岩·层次美学
+   深灰底 + 暖白 + 赤陶色 + 层次叠加
+   ===================================== */
+
+:root {
+  --bg-main: #f7f3ee;
+  --bg-card: #ffffff;
+  --bg-dark: #1a1a2e;
+  --bg-dark-alt: #16213e;
+
+  --primary: #2d2d44;
+  --primary-light: #4a4a6a;
+
+  --accent: #c9615f;
+  --accent-soft: #e8a7a5;
+  --accent-light: #f5e0df;
+
+  --gold: #d4a353;
+  --gold-soft: #f0dbb0;
+  --gold-light: #faf3e4;
+
+  --sage: #8a9a7d;
+  --sage-soft: #d5dfcd;
+
+  --text: #2d2d44;
+  --text-secondary: #5a5a72;
+  --text-muted: #9a9ab0;
+  --text-on-dark: #f0ebe3;
+  --text-on-dark-muted: rgba(240, 235, 227, 0.6);
+
+  --border: #e5ddd3;
+  --shadow: rgba(45, 45, 68, 0.08);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  width: 1280px;
+  height: 720px;
+  font-family: "Inter", -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+  background: var(--bg-main);
+  color: var(--text);
+  overflow: hidden;
+  position: relative;
+}
+
+/* ===== 排版系统 ===== */
+.slide-title {
+  font-size: 40px;
+  font-weight: 700;
+  color: var(--primary);
+  line-height: 1.25;
+  margin-bottom: 16px;
+  letter-spacing: -0.01em;
+}
+
+.slide-subtitle {
+  font-size: 17px;
+  color: var(--text-secondary);
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+/* ===== 页面chrome ===== */
+.page-number {
+  position: absolute;
+  bottom: 20px;
+  right: 36px;
+  font-size: 13px;
+  color: var(--text-muted);
+  font-feature-settings: "tnum";
+  letter-spacing: 0.1em;
+}
+
+.section-tag {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--accent);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+  background: var(--accent-light);
+  padding: 4px 12px;
+  border-radius: 3px;
+}
+
+/* ===== 卡片系统 ===== */
+.card {
+  background: var(--bg-card);
+  border-radius: 6px;
+  padding: 18px 22px;
+  box-shadow: 0 1px 3px var(--shadow);
+}
+
+/* ===== 装饰圆点 ===== */
+.deco-dot {
+  position: absolute;
+  border-radius: 50%;
+  opacity: 0.15;
+  pointer-events: none;
+}
+
+.deco-line {
+  position: absolute;
+  pointer-events: none;
+}
+
+/* ===== 列表 ===== */
+ul.content-list {
+  list-style: none;
+  padding: 0;
+}
+ul.content-list li {
+  font-size: 18px;
+  line-height: 1.55;
+  padding: 8px 0 8px 28px;
+  position: relative;
+  color: var(--text);
+}
+ul.content-list li::before {
+  content: "▸";
+  position: absolute;
+  left: 0;
+  color: var(--accent);
+  font-weight: 700;
+}
+
+/* ===== 内容主体区 ===== */
+.content-area {
+  position: absolute;
+  top: 56px;
+  bottom: 48px;
+  left: 60px;
+  right: 60px;
+  display: flex;
+  flex-direction: column;
+}

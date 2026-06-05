@@ -1,0 +1,165 @@
+补充IAT文献 — 社会等级词汇来源
+====================================
+
+以下文献为 read1.txt 中未收录的、涉及社会等级高低 IAT 实验（或可提取社会等级词汇）的补充来源。
+
+
+文献1
+------
+标题：个体对不同社会阶层的内隐公平偏见及态度
+作者：袁博, 吴旭秋, 祁佳媛, 李伟强
+年份：2022
+期刊：心理科学, 45(1), 149-155
+维度：综合阶层（中文语境）
+
+高社会等级词汇：
+	董事长、总经理、企业家、首富、富二代
+
+低社会等级词汇：
+	清洁工、穷人、服务员、临时工、贫困户
+
+说明：该研究在标准 IAT 程序中使用以上词汇作为目标词。中文语境，
+词汇经筛选评定后被采用，与中国被试高度匹配。该研究还使用了属
+性词（公平/不公平、积极/消极），值得参考。
+
+
+文献2
+------
+标题：Knowing Who's Boss: Implicit Perceptions of Status From the
+      Nonverbal Expression of Pride
+作者：Shariff, A. F., & Tracy, J. L.
+年份：2009
+期刊：Emotion, 9(5), 631-639
+维度：权力/支配地位
+
+高社会等级词汇：
+	Powerful（有权力的）、Important（重要的）、Dominant（支配的）、
+	Prestigious（有声望的）、Commanding（指挥性的）
+
+低社会等级词汇：
+	Submissive（顺从的）、Weak（软弱的）、Humble（谦卑的）、
+	Unimportant（不重要的）、Minor（次要的）
+
+说明：你的 read1.txt 已收录该文献部分词汇（Dominant/Powerful/
+Submissive/Subordinate 等），但原研究完整的 5 对词汇如上。
+该研究的词汇经过 5 点量表评定（效度≥4.5），可作为英文版词汇来源。
+
+
+文献3
+------
+标题：Measurement of the Vertical Spatial Metaphor of Power
+      Concepts Using the Implicit Relational Assessment Procedure
+作者：Hong, J., et al.
+年份：2019
+期刊：Frontiers in Psychology
+维度：职业/阶层（中文语境）
+
+高社会等级词汇：
+	将军、皇帝、院士、教授、总裁、法官
+
+低社会等级词汇：
+	保安、工人、囚犯、车夫、奴隶、仆人
+
+说明：该研究使用 IRAP（内隐关系评估程序），词汇由 45 名中国
+大学生在 1-5 点社会等级量表上评定。优势在于中文语境且包含
+中国特有的社会角色词汇（如"院士"、"总裁"），可作为中文 IAT
+词汇的备选。
+
+
+文献4
+------
+标题：The Implicit Association Between Pride and Social Status
+      in Japan
+作者：Oikawa, H., et al.
+年份：2015
+期刊：Social Behavior and Personality, 43(1), 33-40
+维度：职业声望
+
+高社会等级词汇：
+	Diet member（国会议员）、Government official（政府官员）、
+	Professor（教授）、Medical doctor（医生）、Prosecutor（检察官）
+
+低社会等级词汇：
+	Construction worker（建筑工人）、Part-time worker（兼职人员）、
+	Coal miner（煤矿工人）、Janitor（清洁工）、Street vendor（街头小贩）
+
+说明：你的 read1.txt 已收录该文献的职业词汇，但标注为"很烂的
+文章"。该文献实际采用 IAT 范式验证了"自豪感-社会地位"的内隐
+联结，其职业词汇可作为参考来源。
+
+
+文献5
+------
+标题：Think Leader, Think White? Capturing and Weakening an
+      Implicit Pro-White Leadership Bias
+作者：Gündemir, S., Homan, A. C., de Dreu, C. K. W., & van Vugt, M.
+年份：2014
+期刊：PLOS ONE, 9(1), e83915
+维度：组织层级/权力
+
+高社会等级词汇：
+	Boss（老板）、Supervisor（主管）、Leader（领导者）、
+	Executive（高管）、Authority（权威）、Manager（经理）
+
+低社会等级词汇：
+	Helper（助手）、Assistant（助理）、Subordinate（下属）、
+	Aid（辅助人员）、Follower（追随者）
+
+说明：你的 read1.txt 已收录该文献的部分词汇（来自文献5(3)的
+引述）。该研究在四个实验中用 IAT 验证了"领导力-白人"的内隐
+联结。其高低权力词汇可作为"社会顺位与权力维度"的补充。
+
+
+文献6
+------
+标题：Children's Perceptions of Social Class Discrimination
+作者：Elenbaas, L.
+年份：2024
+期刊：Advances in Child Development and Behavior
+维度：教育水平 / 上下阶层
+
+词汇说明：该研究采用儿童版 BIAT（简式内隐联想测验），未使用
+文字词汇而是使用"上层阶级（Upper Class）vs 下层阶级（Lower
+Class）"的图片刺激。可作为参考，但不直接提供词汇。
+
+
+文献7
+------
+标题：White and Black American Children's Implicit Intergroup
+      Bias
+作者：Newheiser, A. K., & Olson, K. R.
+年份：2012
+期刊：Journal of Experimental Social Psychology, 48(1), 264-270
+维度：经济阶层
+
+高社会等级词汇：
+	Rich（富有的）、Wealthy（富裕的）、Privileged（有特权的）
+
+低社会等级词汇：
+	Poor（贫穷的）、Unprivileged（没有特权的）、Needy（贫困的）
+
+说明：该研究测试了儿童（5-12岁）对不同种族的"富有/贫穷"内隐
+联结。词汇简短适合儿童理解，可作为词汇备选参考。
+
+
+文献8
+------
+标题：Social Class Priming Effect on Prosociality: Evidence from
+      Explicit and Implicit Measures
+作者：Wang, Z., et al.
+年份：2022
+期刊：International Journal of Environmental Research and Public
+      Health, 19(7), 3984
+维度：社会阶层启动（非 IAT 标准词汇）
+
+说明：该研究采用 SC-IAT（单类别内隐联想测验），其社会阶层
+启动使用了 MacArthur 主观社会阶层量表（阶梯任务），而非文字
+词汇。该研究的利他/非利他属性词（捐款/索要等）可作为属性词
+设计的参考，但不直接提供社会等级词汇。
+
+====================================
+总结建议：
+(1) 中文 IAT 推荐使用【文献1 袁博 2022】的社会阶层词汇（中文验证）
+(2) 英文 IAT 推荐使用【文献2 Shariff & Tracy 2009】的完整词汇表
+(3) 【文献3 Hong et al. 2019】提供中文社会角色词汇备选
+(4) 你的 read1.txt 已覆盖多个维度，上述文献可作为补充或交叉验证

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>03 · 研究假设</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../shared/tokens.css">
+<style>
+  .content-area { gap: 14px; justify-content: center; }
+  .hyp-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; }
+  .hyp-card {
+    background: var(--bg-card); border-radius: 6px; padding: 22px 24px;
+    box-shadow: 0 1px 3px var(--shadow); position: relative; overflow: hidden;
+  }
+  .hyp-card::before {
+    content: ""; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+  }
+  .hyp-card.h1::before { background: var(--accent); }
+  .hyp-card.h2::before { background: var(--gold); }
+  .hyp-card.h3::before { background: var(--sage); }
+  .hyp-num { font-size: 12px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 6px; }
+  .hyp-card.h1 .hyp-num { color: var(--accent); }
+  .hyp-card.h2 .hyp-num { color: #b89447; }
+  .hyp-card.h3 .hyp-num { color: var(--sage); }
+  .hyp-title { font-size: 18px; font-weight: 600; color: var(--primary); margin-bottom: 8px; line-height: 1.35; }
+  .hyp-desc { font-size: 15px; line-height: 1.6; color: var(--text-secondary); }
+  .note-box {
+    padding: 14px 20px; background: #f0ebe3; border-radius: 6px;
+    font-size: 14px; color: var(--text-secondary); line-height: 1.55; margin-top: 4px;
+  }
+  .note-box strong { color: var(--primary); }
+</style>
+</head>
+<body>
+<div class="content-area">
+  <div class="section-tag">Hypotheses</div>
+  <div class="slide-title">研究假设</div>
+
+  <div class="hyp-grid">
+    <div class="hyp-card h1">
+      <div class="hyp-num">H1 · 收入调节</div>
+      <div class="hyp-title">收入增加提升男性的亲富偏见</div>
+      <div class="hyp-desc">男性对资源控制更敏感，收入越高 → 内隐亲富偏见越强；女性则较弱。</div>
+    </div>
+    <div class="hyp-card h2">
+      <div class="hyp-num">H2 · 三方交互</div>
+      <div class="hyp-title">性别 × 收入 × 教育交互</div>
+      <div class="hyp-desc">三者共同调节内隐偏见；教育在低收入群体中起缓冲作用。</div>
+    </div>
+    <div class="hyp-card h3">
+      <div class="hyp-num">H3 · 教育缓冲</div>
+      <div class="hyp-title">教育水平调节低收入偏见</div>
+      <div class="hyp-desc">低收入者中，高教育 → 更弱亲富偏见（社会流动性认知中介）。</div>
+    </div>
+  </div>
+
+  <div class="note-box">
+    <strong>📌 理论逻辑：</strong> 进化心理学视角下，男性更关注资源控制与群体地位，内隐态度对社会经济线索更敏感。教育被视为社会流动性的促进因素，可能削弱阶级固化的内隐信念。
+  </div>
+</div>
+<div class="page-number">03</div>
+</body>
+</html>

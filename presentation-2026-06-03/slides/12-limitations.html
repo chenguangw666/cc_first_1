@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>12 · 不足与展望</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../shared/tokens.css">
+<style>
+  .content-area { gap: 14px; justify-content: center; }
+  .two-col { display: flex; gap: 24px; }
+  .col { flex: 1; }
+  .col h3 { font-size: 18px; font-weight: 600; margin-bottom: 12px; display: flex; align-items: center; gap: 8px; }
+  .col.lim h3 { color: var(--accent); }
+  .col.fut h3 { color: var(--sage); }
+  .lim-item, .fut-item { padding: 14px 18px; margin-bottom: 10px; border-radius: 6px; font-size: 15px; line-height: 1.5; }
+  .lim-item { background: #faf0ef; border: 1px solid #f0d8d7; color: #6a3835; }
+  .fut-item { background: #f0f4eb; border: 1px solid #d5dfcd; color: #3a5a30; }
+  .fut-item strong, .lim-item strong { color: var(--primary); }
+</style>
+</head>
+<body>
+<div class="content-area">
+  <div class="section-tag">Limitations &amp; Future</div>
+  <div class="slide-title">不足与未来方向</div>
+
+  <div class="two-col">
+    <div class="col lim">
+      <h3>⚠ 不足之处</h3>
+      <div class="lim-item"><strong>样本代表性：</strong> AIID 数据集非全国代表性样本，限制结论泛化性。</div>
+      <div class="lim-item"><strong>SES 测量：</strong> 仅用收入与教育，缺少财富、社会资本等维度。</div>
+      <div class="lim-item"><strong>横断设计：</strong> 无法推断因果关系，SES 与偏见的方向性不明确。</div>
+    </div>
+    <div class="col fut">
+      <h3>🔭 未来方向</h3>
+      <div class="fut-item"><strong>纵向追踪：</strong> 考察个体 SES 变动如何影响内隐态度的动态变化。</div>
+      <div class="fut-item"><strong>跨文化比较：</strong> 在社会流动性不同的文化中检验 SES 调节作用。</div>
+      <div class="fut-item"><strong>内隐干预：</strong> 开发针对内隐偏见的有效干预方法。</div>
+    </div>
+  </div>
+</div>
+<div class="page-number">12</div>
+</body>
+</html>

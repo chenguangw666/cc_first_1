@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>09 · 主要发现总结</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../shared/tokens.css">
+<style>
+  .content-area { gap: 16px; justify-content: center; }
+  table { width: 100%; border-collapse: collapse; }
+  thead th { text-align: left; font-size: 12px; font-weight: 600; color: var(--text-muted); padding: 8px 14px; border-bottom: 2px solid var(--border); text-transform: uppercase; letter-spacing: 0.08em; }
+  tbody td { padding: 12px 14px; border-bottom: 1px solid var(--border); font-size: 15px; line-height: 1.45; color: var(--text); }
+  tbody td:first-child { font-weight: 500; color: var(--primary); }
+  .badge { display: inline-block; font-size: 12px; font-weight: 600; padding: 2px 10px; border-radius: 3px; }
+  .badge.supported { background: #d5dfcd; color: #3a5a30; }
+  .badge.not-supported { background: #f0d8d7; color: #8a3a38; }
+  .badge.partial { background: #f0ebd8; color: #8a7038; }
+  .takeaway-box { padding: 18px 22px; background: var(--bg-card); border-radius: 6px; box-shadow: 0 1px 3px var(--shadow); border-left: 3px solid var(--accent); }
+  .takeaway-box p { font-size: 16px; line-height: 1.55; color: var(--text); }
+  .takeaway-box strong { color: var(--primary); }
+</style>
+</head>
+<body>
+<div class="content-area">
+  <div class="section-tag">Summary</div>
+  <div class="slide-title">主要发现总结</div>
+
+  <table>
+    <thead>
+      <tr>
+        <th style="width:18%">假设</th>
+        <th style="width:42%">内容</th>
+        <th style="width:20%">内隐 IAT</th>
+        <th style="width:20%">外显</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>性别主效应</td>
+        <td>男性亲富偏见强于女性</td>
+        <td><span class="badge supported">✓ 支持</span></td>
+        <td><span class="badge supported">✓ 逆转</span></td>
+      </tr>
+      <tr>
+        <td>H1</td>
+        <td>收入提升男性亲富偏见</td>
+        <td><span class="badge not-supported">✗ 不支持</span></td>
+        <td><span class="badge partial">– 调节</span></td>
+      </tr>
+      <tr>
+        <td>H2</td>
+        <td>性别 × 收入 × 教育交互</td>
+        <td><span class="badge not-supported">✗ 不支持</span></td>
+        <td><span class="badge supported">✓ 显著</span></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="takeaway-box">
+    <p><strong>核心结论：</strong> 男性的内隐亲富偏见具备稳健性，但 SES 未能调节这一效应。内隐与外显态度存在分离——MODE 模型提供了一个可行的理论解释框架。</p>
+  </div>
+</div>
+<div class="page-number">09</div>
+</body>
+</html>

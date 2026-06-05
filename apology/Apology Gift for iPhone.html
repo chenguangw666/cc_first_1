@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<title>💝 道歉小物件</title>
+
+<!-- React + Babel pinned -->
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" crossorigin></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" crossorigin></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" crossorigin></script>
+
+<style>
+  /* ── global ── */
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body, #root { width: 100%; height: 100%; overflow: hidden; }
+
+  body {
+    font-family: -apple-system, 'SF Pro Text', 'SF Pro Display', 'PingFang SC', 'Helvetica Neue', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    background: #121212;
+  }
+
+  /* ── background particles ── */
+  .bg-particle {
+    position: fixed;
+    pointer-events: none;
+    z-index: 0;
+    animation: floatUp linear infinite;
+  }
+  @keyframes floatUp {
+    0%   { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+    12%  { opacity: 0.3; }
+    88%  { opacity: 0.3; }
+    100% { transform: translateY(-8vh) rotate(720deg); opacity: 0; }
+  }
+
+  /* ── body gradient (inside iPhone screen) ── */
+  .screen-bg {
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(150deg, #fce4ec 0%, #f3e5f5 25%, #e8f5e9 55%, #fff3e0 85%, #fce4ec 100%);
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    overflow-y: auto;
+    overflow-x: hidden;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  /* ── header ── */
+  .app-header {
+    padding: 64px 24px 8px;
+    text-align: center;
+    position: relative;
+    z-index: 2;
+  }
+  .app-header .icon {
+    font-size: 38px;
+    display: block;
+    margin-bottom: 2px;
+    animation: pulseHeart 1.8s ease-in-out infinite;
+  }
+  @keyframes pulseHeart {
+    0%, 100% { transform: scale(1); }
+    50%      { transform: scale(1.12); }
+  }
+  .app-header h1 {
+    font-size: 26px;
+    font-weight: 700;
+    color: #4E342E;
+    letter-spacing: 0.04em;
+  }
+  .app-header p {
+    font-size: 14px;
+    color: #A1887F;
+    margin-top: 4px;
+    letter-spacing: 0.02em;
+  }
+
+  /* ── progress ── */
+  .progress-section {
+    padding: 12px 24px 4px;
+    position: relative;
+    z-index: 2;
+  }
+  .progress-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    color: #BCAAA4;
+    margin-bottom: 5px;
+    font-weight: 500;
+  }
+  .progress-label span:last-child {
+    color: #CE93D8;
+    font-weight: 700;
+  }
+  .progress-track {
+    height: 7px;
+    background: rgba(255,255,255,0.55);
+    border-radius: 99px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    width: 0%;
+    border-radius: 99px;
+    background: linear-gradient(90deg, #F48FB1, #CE93D8, #81C784);
+    transition: width 0.55s cubic-bezier(0.34,1.56,0.64,1);
+  }
+
+  /* ── button grid ── */
+  .btn-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    padding: 8px 20px 4px;
+    flex-shrink: 0;
+    position: relative;
+    z-index: 2;
+  }
+
+  .char-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    padding: 12px 4px 10px;
+    border: none;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: all 0.2s cubic-bezier(0.34,1.56,0.64,1);
+    -webkit-tap-highlight-color: transparent;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    position: relative;
+    user-select: none;
+  }
+  .char-btn:active {
+    transform: scale(0.90);
+  }
+  .char-btn .btn-emoji { font-size: 32px; line-height: 1; }
+  .char-btn .btn-label {
+    font-size: 11.5px;
+    font-weight: 600;
+    color: #5D4037;
+    line-height: 1.2;
+    text-align: center;
+  }
+  .char-btn .check-mark {
+    position: absolute;
+    top: 5px; right: 7px;
+    font-size: 12px;
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  .char-btn.visited .check-mark { opacity: 1; }
+  .char-btn.visited { opacity: 0.7; }
+
+  .btn-cat    { background: #FCE4EC; }
+  .btn-hamster{ background: #FFF3E0; }
+  .btn-bear   { background: #EFEBE9; }
+  .btn-bunny  { background: #E8F5E9; }
+  .btn-chick  { background: #FFFDE7; }
+  .btn-frog   { background: #E0F2F1; }
+
+  /* ── forgive button ── */
+  .forgive-section {
+    padding: 8px 20px 20px;
+    flex-shrink: 0;
+    position: relative;
+    z-index: 2;
+  }
+  .forgive-btn {
+    width: 100%;
+    padding: 16px;
+    border: none;
+    border-radius: 99px;
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.34,1.56,0.64,1);
+    -webkit-tap-highlight-color: transparent;
+    opacity: 0.35;
+    pointer-events: none;
+    color: white;
+    background: linear-gradient(135deg, #F48FB1, #CE93D8);
+    box-shadow: 0 4px 20px rgba(233,30,99,0.15);
+  }
+  .forgive-btn.unlocked {
+    opacity: 1;
+    pointer-events: auto;
+  }
+  .forgive-btn.unlocked:active {
+    transform: scale(0.94);
+  }
+
+  /* ── modal ── */
+  .modal-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 32px;
+    background: rgba(0,0,0,0.35);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.35s ease;
+  }
+  .modal-overlay.open {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .modal-box {
+    background: white;
+    border-radius: 36px;
+    max-width: 340px;
+    width: 100%;
+    padding: 32px 24px 24px;
+    box-shadow: 0 24px 80px rgba(0,0,0,0.2);
+    text-align: center;
+    transform: scale(0.88) translateY(16px);
+    transition: transform 0.4s cubic-bezier(0.34,1.56,0.64,1);
+  }
+  .modal-overlay.open .modal-box {
+    transform: scale(1) translateY(0);
+  }
+
+  .modal-char {
+    width: 140px;
+    height: 140px;
+    margin: 0 auto 14px;
+  }
+  .modal-char svg { width: 100%; height: 100%; }
+
+  .modal-speech {
+    background: #FFF8E1;
+    border-radius: 20px 20px 20px 6px;
+    padding: 18px 20px;
+    min-height: 52px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+  }
+  .modal-speech::after {
+    content: '';
+    position: absolute;
+    left: 28px; bottom: -10px;
+    width: 18px; height: 18px;
+    background: #FFF8E1;
+    clip-path: polygon(0 0, 100% 0, 50% 100%);
+  }
+  .modal-speech p {
+    font-size: 16.5px;
+    font-weight: 600;
+    color: #5D4037;
+    line-height: 1.65;
+  }
+
+  .modal-close-btn {
+    display: inline-block;
+    margin-top: 14px;
+    padding: 10px 32px;
+    border: none;
+    border-radius: 99px;
+    background: #F3E5F5;
+    color: #7B1FA2;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .modal-close-btn:active { background: #E1BEE7; transform: scale(0.94); }
+
+  /* ── celebration ── */
+  .celebrate-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 2000;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 32px;
+    background: rgba(0,0,0,0.3);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.5s ease;
+  }
+  .celebrate-overlay.open {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .celebrate-card {
+    background: white;
+    border-radius: 44px;
+    max-width: 380px;
+    width: 100%;
+    padding: 36px 24px 28px;
+    text-align: center;
+    box-shadow: 0 32px 100px rgba(0,0,0,0.2);
+    transform: scale(0.8);
+    transition: transform 0.5s cubic-bezier(0.34,1.56,0.64,1);
+  }
+  .celebrate-overlay.open .celebrate-card {
+    transform: scale(1);
+  }
+
+  .celebrate-char-group {
+    display: flex;
+    justify-content: center;
+    gap: 4px;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+  }
+  .celebrate-char-group svg {
+    width: 64px;
+    height: 64px;
+    animation: celebrateBounce 1.4s ease-in-out infinite;
+  }
+  .celebrate-char-group svg:nth-child(2) { animation-delay: 0.12s; }
+  .celebrate-char-group svg:nth-child(3) { animation-delay: 0.28s; }
+  .celebrate-char-group svg:nth-child(4) { animation-delay: 0.08s; }
+  .celebrate-char-group svg:nth-child(5) { animation-delay: 0.22s; }
+  .celebrate-char-group svg:nth-child(6) { animation-delay: 0.18s; }
+
+  @keyframes celebrateBounce {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    25%      { transform: translateY(-10px) rotate(-4deg); }
+    75%      { transform: translateY(-6px) rotate(4deg); }
+  }
+
+  .celebrate-title { font-size: 32px; margin-bottom: 2px; }
+  .celebrate-msg {
+    font-size: 20px;
+    font-weight: 700;
+    color: #4E342E;
+    margin-bottom: 2px;
+  }
+  .celebrate-sub {
+    font-size: 14px;
+    color: #A1887F;
+    margin-bottom: 16px;
+    line-height: 1.5;
+  }
+  .celebrate-close-btn {
+    padding: 12px 36px;
+    border: none;
+    border-radius: 99px;
+    background: linear-gradient(135deg, #F48FB1, #CE93D8);
+    color: white;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.2s;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .celebrate-close-btn:active { transform: scale(0.94); }
+
+  /* ── confetti ── */
+  .confetti-piece {
+    position: fixed;
+    pointer-events: none;
+    font-size: 22px;
+    z-index: 2001;
+    animation: confettiFall linear forwards;
+  }
+  @keyframes confettiFall {
+    0%   { transform: translateY(-10vh) rotate(0deg) scale(0.6); opacity: 1; }
+    100% { transform: translateY(110vh) rotate(720deg) scale(1.3); opacity: 0; }
+  }
+
+  /* ── iPhone safe area ── */
+  @supports (padding: max(0px)) {
+    .screen-bg { padding-bottom: env(safe-area-inset-bottom, 0); }
+  }
+</style>
+</head>
+<body>
+<div id="root"></div>
+
+<script type="text/babel">
+/* ════════════════════════════════════════════════
+   IosFrame component
+   ════════════════════════════════════════════════ */
+function IosFrame({ children, width=393, height=852, time='9:41', battery=100, darkMode=false }) {
+  const textColor = darkMode ? '#fff' : '#000';
+  const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent);
+
+  // On real iPhone, render fullscreen without frame
+  if (isIOS) {
+    return <div style={{width:'100%', height:'100%', overflow:'hidden'}}>{children}</div>;
+  }
+
+  const styles = {
+    wrapper: {
+      display:'inline-flex', padding:12,
+      background:'#000', borderRadius:60,
+      boxShadow:'0 0 0 2px #1f2937, 0 20px 60px rgba(0,0,0,0.3)',
+      position:'relative',
+      transform:'scale(var(--scale,1))',
+      transformOrigin:'top center',
+    },
+    screen: {
+      position:'relative', borderRadius:48, overflow:'hidden',
+      background: darkMode ? '#000' : '#F5F0F0',
+      width, height,
+    },
+    statusBar: {
+      position:'absolute', top:0, left:0, right:0, height:54,
+      display:'flex', alignItems:'center',
+      justifyContent:'space-between',
+      padding:'0 32px', fontSize:15, fontWeight:700,
+      fontFamily:'-apple-system, "SF Pro Text", sans-serif',
+      zIndex:20, pointerEvents:'none',
+      color: darkMode ? '#fff' : '#000',
+    },
+    island: {
+      position:'absolute', top:12, left:'50%',
+      transform:'translateX(-50%)',
+      width:124, height:36,
+      background:'#000', borderRadius:999, zIndex:30,
+    },
+    batteryOuter: {
+      width:25, height:12,
+      border:'1.5px solid '+textColor, borderRadius:3,
+      padding:1, position:'relative', opacity:0.8,
+    },
+    batteryCap: {
+      position:'absolute', top:3, right:-3.5,
+      width:2, height:6,
+      background:textColor, borderRadius:'0 1px 1px 0',
+    },
+    homeIndicator: {
+      position:'absolute', bottom:10,
+      left:'50%', transform:'translateX(-50%)',
+      width:138, height:5,
+      background:'rgba(0,0,0,0.25)', borderRadius:999, zIndex:10,
+    },
+    content: {
+      position:'absolute', top:54, left:0, right:0, bottom:34,
+      overflow:'auto',
+    },
+  };
+
+  return (
+    <div style={styles.wrapper}>
+      <div style={styles.screen}>
+        <div style={styles.statusBar}>
+          <span>{time}</span>
+          <div style={{display:'flex', alignItems:'center', gap:7}}>
+            <svg width="16" height="12" viewBox="0 0 16 12" fill="none" style={{color:textColor}}>
+              <path d="M8 11.5a1 1 0 1 0 0-2 1 1 0 0 0 0 2z" fill="currentColor"/>
+              <path d="M3 7.5a7 7 0 0 1 10 0" stroke="currentColor" strokeWidth="1.3" fill="none" strokeLinecap="round"/>
+              <path d="M1 4.5a11 11 0 0 1 14 0" stroke="currentColor" strokeWidth="1.3" fill="none" strokeLinecap="round" opacity="0.6"/>
+            </svg>
+            <div style={styles.batteryOuter}>
+              <div style={{width:`${battery}%`, height:'100%', background:textColor, borderRadius:1, opacity:0.85}}/>
+              <div style={styles.batteryCap}/>
+            </div>
+          </div>
+        </div>
+        <div style={styles.island}/>
+        <div style={styles.content}>{children}</div>
+        <div style={styles.homeIndicator}/>
+      </div>
+    </div>
+  );
+}
+
+/* ════════════════════════════════════════════════
+   Data
+   ════════════════════════════════════════════════ */
+const CHARACTERS = {
+  cat: {
+    msg: '对不起嘛…是我不好，不要生气了好不好？😿 我给你摸摸头啦！',
+    svg: `<svg viewBox="0 0 120 120"><ellipse cx="60" cy="85" rx="26" ry="22" fill="#F5F0E8"/><circle cx="60" cy="48" r="30" fill="#F5F0E8"/><polygon points="36,32 24,8 48,18" fill="#F5F0E8"/><polygon points="38,30 28,13 46,20" fill="#F8BBD0"/><polygon points="84,32 96,8 72,18" fill="#F5F0E8"/><polygon points="82,30 92,13 74,20" fill="#F8BBD0"/><circle cx="46" cy="45" r="4" fill="#5D4037"/><circle cx="74" cy="45" r="4" fill="#5D4037"/><ellipse cx="60" cy="54" rx="3.5" ry="2.5" fill="#F8BBD0"/><path d="M54,58 Q60,65 66,58" fill="none" stroke="#8D6E63" stroke-width="1.8" stroke-linecap="round"/><line x1="26" y1="48" x2="44" y2="50" stroke="#D7CCC8" stroke-width="1.5"/><line x1="26" y1="55" x2="44" y2="55" stroke="#D7CCC8" stroke-width="1.5"/><line x1="94" y1="48" x2="76" y2="50" stroke="#D7CCC8" stroke-width="1.5"/><line x1="94" y1="55" x2="76" y2="55" stroke="#D7CCC8" stroke-width="1.5"/><ellipse cx="36" cy="52" rx="8" ry="5" fill="#F8BBD0" opacity="0.45"/><ellipse cx="84" cy="52" rx="8" ry="5" fill="#F8BBD0" opacity="0.45"/><ellipse cx="60" cy="95" rx="10" ry="6" fill="#F8BBD0" opacity="0.3"/></svg>`
+  },
+  hamster: {
+    msg: '我真的知错了…😣 你捏我一下出气好不好！不生气啦~',
+    svg: `<svg viewBox="0 0 120 120"><ellipse cx="60" cy="80" rx="32" ry="28" fill="#FFE0B2"/><circle cx="60" cy="50" r="30" fill="#FFE0B2"/><ellipse cx="37" cy="38" rx="10" ry="8" fill="#FFE0B2"/><ellipse cx="37" cy="38" rx="6" ry="5" fill="#F8BBD0"/><ellipse cx="83" cy="38" rx="10" ry="8" fill="#FFE0B2"/><ellipse cx="83" cy="38" rx="6" ry="5" fill="#F8BBD0"/><circle cx="48" cy="48" r="4" fill="#5D4037"/><circle cx="72" cy="48" r="4" fill="#5D4037"/><ellipse cx="60" cy="55" rx="3" ry="2" fill="#F8BBD0"/><path d="M54,59 Q60,66 66,59" fill="none" stroke="#8D6E63" stroke-width="1.8" stroke-linecap="round"/><ellipse cx="36" cy="54" rx="8" ry="5" fill="#F8BBD0" opacity="0.5"/><ellipse cx="84" cy="54" rx="8" ry="5" fill="#F8BBD0" opacity="0.5"/><ellipse cx="60" cy="96" rx="6" ry="4" fill="#FFCC80" opacity="0.4"/></svg>`
+  },
+  bear: {
+    msg: '没有你我真的不行…🥺 原谅我好不好？我请你吃好多好吃的！🧸',
+    svg: `<svg viewBox="0 0 120 120"><ellipse cx="60" cy="82" rx="26" ry="24" fill="#D7CCC8"/><circle cx="60" cy="45" r="28" fill="#D7CCC8"/><circle cx="36" cy="28" r="12" fill="#D7CCC8"/><circle cx="36" cy="28" r="7" fill="#A1887F"/><circle cx="84" cy="28" r="12" fill="#D7CCC8"/><circle cx="84" cy="28" r="7" fill="#A1887F"/><circle cx="47" cy="42" r="4.5" fill="#5D4037"/><circle cx="73" cy="42" r="4.5" fill="#5D4037"/><ellipse cx="60" cy="52" rx="5" ry="3" fill="#A1887F"/><path d="M52,58 Q60,68 68,58" fill="none" stroke="#8D6E63" stroke-width="2" stroke-linecap="round"/><ellipse cx="36" cy="50" rx="9" ry="5" fill="#F8BBD0" opacity="0.4"/><ellipse cx="84" cy="50" rx="9" ry="5" fill="#F8BBD0" opacity="0.4"/><path d="M54,90 Q60,78 66,90 Q60,84 54,90Z" fill="#E91E63" opacity="0.6"/></svg>`
+  },
+  bunny: {
+    msg: '你是全世界最可爱的宝宝！我最喜欢你了！！💕 不生气了好不好嘛~',
+    svg: `<svg viewBox="0 0 120 120"><ellipse cx="60" cy="85" rx="22" ry="24" fill="#FFF9C4"/><circle cx="60" cy="50" r="26" fill="#FFF9C4"/><ellipse cx="42" cy="18" rx="8" ry="22" fill="#FFF9C4"/><ellipse cx="42" cy="18" rx="5" ry="16" fill="#F8BBD0"/><ellipse cx="78" cy="18" rx="8" ry="22" fill="#FFF9C4"/><ellipse cx="78" cy="18" rx="5" ry="16" fill="#F8BBD0"/><circle cx="48" cy="48" r="4.5" fill="#5D4037"/><circle cx="72" cy="48" r="4.5" fill="#5D4037"/><ellipse cx="60" cy="56" rx="4" ry="2.5" fill="#F8BBD0"/><path d="M53,61 Q60,69 67,61" fill="none" stroke="#8D6E63" stroke-width="1.8" stroke-linecap="round"/><ellipse cx="36" cy="54" rx="9" ry="5" fill="#F8BBD0" opacity="0.45"/><ellipse cx="84" cy="54" rx="9" ry="5" fill="#F8BBD0" opacity="0.45"/></svg>`
+  },
+  chick: {
+    msg: '你最好啦！不要生气了好不好嘛~✨ 你看我都这么努力道歉了耶！',
+    svg: `<svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="35" fill="#FFF59D"/><circle cx="60" cy="50" r="30" fill="#FFF176"/><circle cx="48" cy="48" r="4" fill="#5D4037"/><circle cx="72" cy="48" r="4" fill="#5D4037"/><polygon points="60,56 56,50 64,50" fill="#FF8A65"/><ellipse cx="36" cy="55" rx="8" ry="5" fill="#FFCC02" opacity="0.3"/><ellipse cx="84" cy="55" rx="8" ry="5" fill="#FFCC02" opacity="0.3"/><path d="M54,64 Q60,72 66,64" fill="none" stroke="#8D6E63" stroke-width="1.8" stroke-linecap="round"/><ellipse cx="32" cy="65" rx="12" ry="8" fill="#FFF59D" transform="rotate(-20,32,65)"/><ellipse cx="88" cy="65" rx="12" ry="8" fill="#FFF59D" transform="rotate(20,88,65)"/><ellipse cx="42" cy="90" rx="6" ry="4" fill="#FF8A65"/><ellipse cx="78" cy="90" rx="6" ry="4" fill="#FF8A65"/></svg>`
+  },
+  frog: {
+    msg: '我保证！下次一定改！再犯我就…我就给你买十个包包！💚 原谅我嘛~',
+    svg: `<svg viewBox="0 0 120 120"><ellipse cx="60" cy="75" rx="34" ry="30" fill="#C8E6C9"/><circle cx="60" cy="48" r="28" fill="#A5D6A7"/><circle cx="42" cy="38" r="12" fill="white"/><circle cx="42" cy="38" r="8" fill="#5D4037"/><circle cx="44" cy="36" r="3" fill="white"/><circle cx="78" cy="38" r="12" fill="white"/><circle cx="78" cy="38" r="8" fill="#5D4037"/><circle cx="80" cy="36" r="3" fill="white"/><path d="M54,56 Q60,62 66,56" fill="none" stroke="#4CAF50" stroke-width="2" stroke-linecap="round"/><ellipse cx="36" cy="52" rx="10" ry="6" fill="#81C784" opacity="0.35"/><ellipse cx="84" cy="52" rx="10" ry="6" fill="#81C784" opacity="0.35"/></svg>`
+  }
+};
+
+const CHAR_ORDER = ['cat','hamster','bear','bunny','chick','frog'];
+const HINTS = ['💪 加油~', '🌈 继续努力！', '✨ 快集齐啦！', '💖 马上就好了！', '🥰 还差一点！', '🎉 最后一步！', '💝 全部解锁！！'];
+const UNLOCKED_HINT = '💖 原谅我吧！ 💖';
+const LOCKED_HINT = '🔒 集齐 6 颗爱心解锁 ❤️';
+
+/* ════════════════════════════════════════════════
+   App
+   ════════════════════════════════════════════════ */
+function App() {
+  const [visited, setVisited] = React.useState(new Set());
+  const [modalChar, setModalChar] = React.useState(null);
+  const [celebrating, setCelebrating] = React.useState(false);
+  const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent);
+
+  const count = visited.size;
+  const unlocked = count >= CHAR_ORDER.length;
+
+  const openModal = React.useCallback((charId) => {
+    setModalChar(charId);
+  }, []);
+
+  const closeModal = React.useCallback(() => {
+    setModalChar(null);
+  }, []);
+
+  const handleCharClick = React.useCallback((charId) => {
+    setVisited(prev => {
+      const next = new Set(prev);
+      next.add(charId);
+      return next;
+    });
+    openModal(charId);
+  }, [openModal]);
+
+  const startCelebration = React.useCallback(() => {
+    setCelebrating(true);
+    setModalChar(null);
+    // confetti
+    const emojis = ['💖','💕','✨','🌸','🫶','🌟','💗','🥰','💞','🩷'];
+    for (let i = 0; i < 55; i++) {
+      const el = document.createElement('span');
+      el.className = 'confetti-piece';
+      el.textContent = emojis[i % emojis.length];
+      el.style.left = (Math.random() * 100) + '%';
+      el.style.fontSize = (14 + Math.random() * 22) + 'px';
+      el.style.animationDuration = (3 + Math.random() * 4) + 's';
+      el.style.animationDelay = (Math.random() * 1.8) + 's';
+      document.body.appendChild(el);
+    }
+    setTimeout(() => {
+      document.querySelectorAll('.confetti-piece').forEach(e => e.remove());
+    }, 8000);
+  }, []);
+
+  const closeCelebration = React.useCallback(() => {
+    setCelebrating(false);
+    document.querySelectorAll('.confetti-piece').forEach(e => e.remove());
+  }, []);
+
+  // background particles
+  React.useEffect(() => {
+    const icons = ['💕','✨','🌸','🫶','🌟','💗','🥺','🩷','💖','🐾'];
+    const container = document.getElementById('bg-container');
+    if (!container) return;
+    for (let i = 0; i < 14; i++) {
+      const el = document.createElement('span');
+      el.className = 'bg-particle';
+      el.textContent = icons[i % icons.length];
+      el.style.left = (Math.random() * 96 + 2) + '%';
+      el.style.fontSize = (12 + Math.random() * 18) + 'px';
+      el.style.animationDuration = (18 + Math.random() * 24) + 's';
+      el.style.animationDelay = (Math.random() * 30) + 's';
+      container.appendChild(el);
+    }
+  }, []);
+
+  const ch = modalChar ? CHARACTERS[modalChar] : null;
+
+  // Progress bar
+  const pct = (count / CHAR_ORDER.length) * 100;
+
+  // Forgive button text
+  const btnText = unlocked ? UNLOCKED_HINT : LOCKED_HINT;
+
+  // On iPhone: simpler frame
+  const screenContent = (
+    <div className="screen-bg">
+      <div id="bg-container"/>
+
+      <header className="app-header">
+        <span className="icon">💝</span>
+        <h1>道歉小物件</h1>
+        <p>点一点按钮，原谅我吧 ✨</p>
+      </header>
+
+      <div className="progress-section">
+        <div className="progress-label">
+          <span>{count} / {CHAR_ORDER.length}</span>
+          <span>{HINTS[count] || HINTS[HINTS.length-1]}</span>
+        </div>
+        <div className="progress-track">
+          <div className="progress-fill" style={{width: pct + '%'}}/>
+        </div>
+      </div>
+
+      <div className="btn-grid">
+        {CHAR_ORDER.map(id => {
+          const btnClass = 'char-btn btn-' + id + (visited.has(id) ? ' visited' : '');
+          return (
+            <button key={id} className={btnClass}
+              onClick={() => handleCharClick(id)}
+              data-char={id}
+            >
+              <span className="check-mark">✅</span>
+              <span className="btn-emoji">{CHARACTERS[id].emoji || '🐱'}</span>
+              <span className="btn-label">{CHARACTERS[id].label}</span>
+            </button>
+          );
+        })}
+      </div>
+
+      <div className="forgive-section">
+        <button className={'forgive-btn' + (unlocked ? ' unlocked' : '')}
+          onClick={startCelebration}
+          disabled={!unlocked}
+        >
+          {btnText}
+        </button>
+      </div>
+
+      {/* Modal */}
+      {ch && (
+        <div className="modal-overlay open" onClick={(e) => {if(e.target===e.currentTarget) closeModal();}}>
+          <div className="modal-box" onClick={e => e.stopPropagation()}>
+            <div className="modal-char" dangerouslySetInnerHTML={{__html: ch.svg}}/>
+            <div className="modal-speech"><p>{ch.msg}</p></div>
+            <button className="modal-close-btn" onClick={closeModal}>🥰 原谅你啦~</button>
+          </div>
+        </div>
+      )}
+
+      {/* Celebration */}
+      {celebrating && (
+        <div className="celebrate-overlay open"
+          onClick={(e) => {if(e.target===e.currentTarget) closeCelebration();}}>
+          <div className="celebrate-card" onClick={e => e.stopPropagation()}>
+            <div className="celebrate-char-group">
+              {CHAR_ORDER.map(id => (
+                <div key={id} dangerouslySetInnerHTML={{__html: CHARACTERS[id].svg}}/>
+              ))}
+            </div>
+            <div className="celebrate-title">💖✨🎉</div>
+            <div className="celebrate-msg">全部原谅你啦！</div>
+            <div className="celebrate-sub">你是我最最最重要的人 💕<br/>以后一定好好表现！</div>
+            <button className="celebrate-close-btn" onClick={closeCelebration}>抱抱 🤗</button>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+
+  return (
+    <div style={{width:'100%', height:'100%', display:'flex',
+      justifyContent:'center', alignItems:'center',
+      background:'#121212', overflow:'auto', padding: isIOS ? 0 : '32px 16px',
+      boxSizing:'border-box'}}>
+      <IosFrame>
+        {screenContent}
+      </IosFrame>
+    </div>
+  );
+}
+
+/* ── Mount ── */
+const root = ReactDOM.createRoot(document.getElementById('root'));
+root.render(<App/>);
+</script>
+</body>
+</html>

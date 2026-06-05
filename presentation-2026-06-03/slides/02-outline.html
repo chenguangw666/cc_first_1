@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>02 · 目录</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../shared/tokens.css">
+<style>
+  .content-area { gap: 20px; justify-content: center; }
+  .toc-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; }
+  .toc-item {
+    padding: 18px 22px; background: var(--bg-card);
+    border-radius: 6px; cursor: pointer;
+    transition: all 0.2s;
+    display: flex; align-items: center; gap: 16px;
+    box-shadow: 0 1px 3px var(--shadow);
+  }
+  .toc-item:hover { transform: translateY(-2px); box-shadow: 0 4px 12px var(--shadow); }
+  .toc-num {
+    flex-shrink: 0; width: 36px; height: 36px;
+    border-radius: 50%; background: var(--accent-light);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px; font-weight: 700; color: var(--accent);
+  }
+  .toc-label { font-size: 16px; font-weight: 500; color: var(--primary); }
+</style>
+</head>
+<body>
+<div class="content-area">
+  <div class="section-tag">Outline</div>
+  <div class="slide-title">汇报提纲</div>
+  <div class="toc-grid">
+    <div class="toc-item"><div class="toc-num">01</div><div class="toc-label">研究背景</div></div>
+    <div class="toc-item"><div class="toc-num">02</div><div class="toc-label">研究假设</div></div>
+    <div class="toc-item"><div class="toc-num">03</div><div class="toc-label">研究方法</div></div>
+    <div class="toc-item"><div class="toc-num">04</div><div class="toc-label">验证性分析 · 隐性</div></div>
+    <div class="toc-item"><div class="toc-num">05</div><div class="toc-label">探索性分析 · 显性</div></div>
+    <div class="toc-item"><div class="toc-num">06</div><div class="toc-label">隐性与显性的分歧</div></div>
+    <div class="toc-item"><div class="toc-num">07</div><div class="toc-label">讨论与结论</div></div>
+    <div class="toc-item"><div class="toc-num">08</div><div class="toc-label">不足与展望</div></div>
+    <div class="toc-item"><div class="toc-num">Q&amp;A</div><div class="toc-label">讨论 &amp; 提问</div></div>
+  </div>
+</div>
+<div class="page-number">02</div>
+</body>
+</html>

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>10 · 与文献对话</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../shared/tokens.css">
+<style>
+  .content-area { gap: 14px; justify-content: center; }
+  .lit-stack { display: flex; flex-direction: column; gap: 12px; }
+  .lit-item { display: flex; gap: 16px; padding: 16px 20px; border-radius: 6px; }
+  .lit-item.support { background: #f0f4eb; border: 1px solid #d5dfcd; }
+  .lit-item.challenge { background: #faf0ef; border: 1px solid #f0d8d7; }
+  .lit-item .l-icon { flex-shrink: 0; width: 30px; height: 30px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 13px; }
+  .lit-item.support .l-icon { background: #d5dfcd; color: var(--sage); }
+  .lit-item.challenge .l-icon { background: #f0d8d7; color: var(--accent); }
+  .lit-item h4 { font-size: 16px; font-weight: 600; color: var(--primary); margin-bottom: 3px; }
+  .lit-item p { font-size: 14px; line-height: 1.55; color: var(--text-secondary); }
+  .lit-item .ref { font-size: 12px; color: var(--text-muted); margin-top: 4px; }
+</style>
+</head>
+<body>
+<div class="content-area">
+  <div class="section-tag">Discussion</div>
+  <div class="slide-title">与已有文献的对话</div>
+
+  <div class="lit-stack">
+    <div class="lit-item support">
+      <div class="l-icon">→</div>
+      <div>
+        <h4>支持 · 性别与地位偏好的理论</h4>
+        <p>男性更强的亲富偏见与进化心理学的预测一致——资源获取与地位竞争对男性适应性价值更高。</p>
+        <div class="ref">Rudman &amp; Goodwin (2004); Pratto et al. (1997)</div>
+      </div>
+    </div>
+    <div class="lit-item support">
+      <div class="l-icon">→</div>
+      <div>
+        <h4>支持 · 内隐-外显态度分离</h4>
+        <p>内隐与外显测量的低相关性与大量前人发现一致——两者捕获态度结构的不同层面。</p>
+        <div class="ref">Greenwald et al. (1998); Nosek (2005)</div>
+      </div>
+    </div>
+    <div class="lit-item challenge">
+      <div class="l-icon">!</div>
+      <div>
+        <h4>挑战 · SES 调节效应的缺失</h4>
+        <p>与本研究的预期相反，SES未能调节内隐亲富偏见。可能暗示内隐偏见的形成更早、更固化，对个人社会经济经历的敏感性低于理论预期。</p>
+        <div class="ref">cf. Horwitz et al. (2014) 对显性偏见的 SES 调节结果</div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="page-number">10</div>
+</body>
+</html>

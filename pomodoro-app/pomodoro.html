@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>番茄钟</title>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --c-work:#e25555;
+  --c-break:#4ecdc4;
+  --c-long:#6bcf7f;
+  --c-bg:#1a1a2e;
+  --c-surface:#16213e;
+  --c-text:#eaeaea;
+  --c-muted:#a0a0b0;
+  --c-button:#0f3460;
+  --c-hover:#1a4a8a;
+  --r:var(--c-work);
+}
+body{
+  font-family:'Segoe UI',system-ui,-apple-system,sans-serif;
+  background:var(--c-bg);color:var(--c-text);
+  display:flex;justify-content:center;align-items:center;
+  min-height:100vh;overflow:hidden;user-select:none;
+}
+.app{
+  width:400px;height:520px;padding:24px 32px 20px;
+  display:flex;flex-direction:column;align-items:center;
+  background:var(--c-surface);border-radius:20px;
+  box-shadow:0 8px 40px rgba(0,0,0,.4);
+}
+header{
+  font-size:13px;letter-spacing:4px;color:var(--c-muted);
+  margin-bottom:8px;
+}
+.timer-wrap{position:relative;width:260px;height:260px;margin:4px 0 6px}
+.timer-ring{width:100%;height:100%;transform:rotate(-90deg)}
+.ring-bg{fill:none;stroke:rgba(255,255,255,.08);stroke-width:7}
+.ring-progress{fill:none;stroke:var(--r);stroke-width:7;stroke-linecap:round;
+  stroke-dasharray:706.86;stroke-dashoffset:0;
+  transition:stroke-dashoffset .4s linear,stroke .4s}
+.timer-text{position:absolute;inset:0;display:flex;flex-direction:column;
+  justify-content:center;align-items:center;pointer-events:none}
+.time-display{font-size:52px;font-weight:300;letter-spacing:2px;font-variant-numeric:tabular-nums}
+.session-info{font-size:13px;color:var(--c-muted);margin-top:4px}
+.pills{display:flex;gap:8px;margin:6px 0 14px}
+.pill{padding:5px 16px;border-radius:20px;border:1.5px solid rgba(255,255,255,.15);
+  background:transparent;color:var(--c-muted);font-size:13px;cursor:pointer;
+  transition:all .15s}
+.pill.active{border-color:var(--r);color:var(--c-text);background:rgba(255,255,255,.06);font-weight:600}
+.pill:not(.active):hover{border-color:var(--c-muted);color:var(--c-text)}
+.pill:disabled{opacity:.4;cursor:not-allowed}
+.controls{display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:center}
+.btn{padding:10px 28px;border-radius:10px;border:none;font-size:15px;font-weight:600;
+  cursor:pointer;transition:all .15s;letter-spacing:.5px}
+.btn:active{transform:scale(.96)}
+.btn-primary{background:var(--c-work);color:#fff}
+.btn-primary.running{background:#f0ad4e}
+.btn-primary:hover{filter:brightness(1.12)}
+.btn-secondary{background:var(--c-button);color:var(--c-text)}
+.btn-secondary:hover{background:var(--c-hover)}
+.btn-ghost{background:transparent;color:var(--c-muted);padding:10px 12px;font-size:13px}
+.btn-ghost:hover{color:var(--c-text)}
+.btn:disabled{opacity:.4;cursor:not-allowed;transform:none}
+.settings{display:flex;gap:24px;margin-top:auto;padding:14px 0 0;border-top:1px solid rgba(255,255,255,.06);width:100%;justify-content:center}
+.toggle{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--c-muted);cursor:pointer}
+.toggle input{display:none}
+.toggle-knob{position:relative;width:36px;height:20px;border-radius:10px;background:rgba(255,255,255,.12);transition:background .15s}
+.toggle-knob::after{content:'';position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:var(--c-muted);transition:all .15s}
+.toggle input:checked+.toggle-knob{background:var(--c-work)}
+.toggle input:checked+.toggle-knob::after{left:18px;background:#fff}
+</style>
+</head>
+<body>
+
+<div class="app">
+  <header>番茄钟</header>
+
+  <div class="timer-wrap">
+    <svg class="timer-ring" viewBox="0 0 240 240">
+      <circle class="ring-bg" cx="120" cy="120" r="112.5"/>
+      <circle class="ring-progress" cx="120" cy="120" r="112.5"/>
+    </svg>
+    <div class="timer-text">
+      <span class="time-display" id="timeDisplay">25:00</span>
+      <span class="session-info" id="sessionInfo">第 1 / 4 轮</span>
+    </div>
+  </div>
+
+  <div class="pills" id="pills">
+    <button class="pill active" data-mode="work">工作</button>
+    <button class="pill" data-mode="shortBreak">短休</button>
+    <button class="pill" data-mode="longBreak">长休</button>
+  </div>
+
+  <div class="controls">
+    <button class="btn btn-primary" id="btnStart">开始</button>
+    <button class="btn btn-secondary" id="btnReset">重置</button>
+    <button class="btn btn-ghost" id="btnSkip">跳过 &rarr;</button>
+  </div>
+
+  <div class="settings">
+    <label class="toggle">
+      <input type="checkbox" id="toggleSound" checked>
+      <span class="toggle-knob"></span> 音效
+    </label>
+    <label class="toggle">
+      <input type="checkbox" id="toggleNotify" checked>
+      <span class="toggle-knob"></span> 通知
+    </label>
+  </div>
+</div>
+
+<script>
+const DEFAULTS={
+  workDuration:25, shortBreakDuration:5, longBreakDuration:15,
+  soundEnabled:true, notificationsEnabled:true, completedSessions:0,
+};
+
+const RING_C=2*Math.PI*112.5; // ~706.86
+
+let s={
+  mode:'work',
+  workDuration:25, shortBreakDuration:5, longBreakDuration:15,
+  remaining:1500,
+  isRunning:false,
+  interval:null,
+  soundEnabled:true,
+  notificationsEnabled:true,
+  completedSessions:0,
+};
+
+const $=id=>document.getElementById(id);
+const btnStart=$('btnStart'),btnReset=$('btnReset'),btnSkip=$('btnSkip');
+const timeDisplay=$('timeDisplay'),sessionInfo=$('sessionInfo');
+const pills=document.querySelectorAll('.pill');
+const ringProgress=document.querySelector('.ring-progress');
+const toggleSound=$('toggleSound'),toggleNotify=$('toggleNotify');
+
+function fmt(m){
+  return String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0');
+}
+
+function getTotal(){
+  if(s.mode==='work') return s.workDuration*60;
+  if(s.mode==='shortBreak') return s.shortBreakDuration*60;
+  return s.longBreakDuration*60;
+}
+
+function getColor(){
+  if(s.mode==='work') return 'var(--c-work)';
+  if(s.mode==='shortBreak') return 'var(--c-break)';
+  return 'var(--c-long)';
+}
+
+function updateUI(){
+  var total=getTotal();
+  var pct=total>0?s.remaining/total:0;
+  ringProgress.style.strokeDashoffset=RING_C*(1-pct);
+  ringProgress.style.stroke=getColor();
+  document.documentElement.style.setProperty('--r',getColor());
+  timeDisplay.textContent=fmt(s.remaining);
+  var comp=s.completedSessions||0;
+  sessionInfo.textContent='第 '+((comp%4)+1)+' / 4 轮';
+
+  pills.forEach(function(p){
+    p.classList.toggle('active',p.dataset.mode===s.mode);
+  });
+
+  btnStart.textContent=s.isRunning?'暂停':'开始';
+  btnStart.className='btn btn-primary'+(s.isRunning?' running':'');
+
+  document.title=fmt(s.remaining)+' - '+
+    ({work:'工作',shortBreak:'短休',longBreak:'长休'}[s.mode])+' - 番茄钟';
+}
+
+function tick(){
+  s.remaining--;
+  updateUI();
+  if(s.remaining<=0) complete();
+}
+
+function startTimer(){
+  if(s.isRunning) return;
+  initAudio();
+  s.isRunning=true;
+  s.interval=setInterval(tick,1000);
+  updateUI();
+}
+
+function pauseTimer(){
+  s.isRunning=false;
+  if(s.interval){clearInterval(s.interval);s.interval=null}
+  updateUI();
+}
+
+function resetTimer(){
+  pauseTimer();
+  s.remaining=getTotal();
+  updateUI();
+}
+
+function complete(){
+  pauseTimer();
+  if(s.soundEnabled) playAlarm();
+  if(s.notificationsEnabled) showNotify();
+  advance();
+}
+
+function advance(){
+  if(s.mode==='work'){
+    s.completedSessions=(s.completedSessions||0)+1;
+    s.mode=s.completedSessions%4===0?'longBreak':'shortBreak';
+  } else {
+    s.mode='work';
+  }
+  s.remaining=getTotal();
+  saveSettings();
+  updateUI();
+}
+
+var audioCtx=null;
+function initAudio(){
+  if(!audioCtx) audioCtx=new (window.AudioContext||window.webkitAudioContext)();
+}
+function playAlarm(){
+  try{
+    initAudio();
+    if(audioCtx.state==='suspended') audioCtx.resume();
+    var notes=[523.25,659.25,783.99];
+    notes.forEach(function(freq,i){
+      var o=audioCtx.createOscillator(),g=audioCtx.createGain();
+      o.connect(g);g.connect(audioCtx.destination);
+      o.type='sine';o.frequency.setValueAtTime(freq,audioCtx.currentTime+i*.15);
+      g.gain.setValueAtTime(0,audioCtx.currentTime+i*.15);
+      g.gain.linearRampToValueAtTime(.35,audioCtx.currentTime+i*.15+.05);
+      g.gain.linearRampToValueAtTime(.35,audioCtx.currentTime+i*.15+.25);
+      g.gain.linearRampToValueAtTime(0,audioCtx.currentTime+i*.15+.5);
+      o.start(audioCtx.currentTime+i*.15);
+      o.stop(audioCtx.currentTime+i*.15+.6);
+    });
+  }catch(e){}
+}
+
+function showNotify(){
+  if(!('Notification'in window)) return;
+  if(Notification.permission==='granted'){
+    var titles={work:'该休息啦！',shortBreak:'休息结束，开始工作！',longBreak:'长休结束，继续加油！'};
+    new Notification(titles[s.mode]||'计时结束',{
+      body:s.mode==='work'?'已完成 '+((s.completedSessions||0)+1)+' 轮':'该开始下一轮了！',
+      silent:true,
+    });
+  }else if(Notification.permission!=='denied'){
+    Notification.requestPermission();
+  }
+}
+
+function saveSettings(){
+  try{
+    localStorage.setItem('pomodoro',JSON.stringify({
+      soundEnabled:s.soundEnabled,
+      notificationsEnabled:s.notificationsEnabled,
+      workDuration:s.workDuration,
+      shortBreakDuration:s.shortBreakDuration,
+      longBreakDuration:s.longBreakDuration,
+      completedSessions:s.completedSessions,
+    }));
+  }catch(e){}
+}
+function loadSettings(){
+  try{
+    var raw=localStorage.getItem('pomodoro');
+    if(!raw) return;
+    var d=JSON.parse(raw);
+    for(var k in d) s[k]=d[k];
+  }catch(e){}
+}
+window.addEventListener('beforeunload',function(){saveSettings();});
+
+function setMode(mode){
+  if(s.isRunning) return;
+  s.mode=mode;
+  s.remaining=getTotal();
+  updateUI();
+}
+
+btnStart.addEventListener('click',function(){
+  if(s.isRunning) pauseTimer();
+  else startTimer();
+});
+
+btnReset.addEventListener('click',resetTimer);
+
+btnSkip.addEventListener('click',function(){
+  pauseTimer();
+  advance();
+});
+
+pills.forEach(function(p){
+  p.addEventListener('click',function(){
+    if(s.isRunning) return;
+    setMode(p.dataset.mode);
+  });
+});
+
+toggleSound.addEventListener('change',function(){
+  s.soundEnabled=toggleSound.checked;
+  saveSettings();
+});
+toggleNotify.addEventListener('change',function(){
+  s.notificationsEnabled=toggleNotify.checked;
+  saveSettings();
+});
+
+loadSettings();
+s.remaining=getTotal();
+toggleSound.checked=s.soundEnabled;
+toggleNotify.checked=s.notificationsEnabled;
+updateUI();
+</script>
+</body>
+</html>

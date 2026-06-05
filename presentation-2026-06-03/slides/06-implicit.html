@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>06 · 验证性分析</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../shared/tokens.css">
+<style>
+  .content-area { gap: 14px; justify-content: center; }
+  .finding-stack { display: flex; flex-direction: column; gap: 12px; }
+  .finding { padding: 16px 22px; border-radius: 6px; display: flex; align-items: flex-start; gap: 16px; }
+  .finding.supported { background: #f0f4eb; border: 1px solid #d5dfcd; }
+  .finding.rejected { background: #faf0ef; border: 1px solid #f0d8d7; }
+  .finding .icon-badge { flex-shrink: 0; width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 15px; }
+  .finding.supported .icon-badge { background: #d5dfcd; }
+  .finding.rejected .icon-badge { background: #f0d8d7; }
+  .finding .f-content { flex: 1; }
+  .finding .f-title { font-size: 17px; font-weight: 600; color: var(--primary); margin-bottom: 3px; }
+  .finding .f-desc { font-size: 15px; line-height: 1.5; color: var(--text-secondary); }
+  .finding .f-stat { font-size: 13px; color: var(--text-muted); margin-top: 4px; font-feature-settings: "tnum"; }
+  .summary-box { padding: 14px 20px; background: #f0ebe3; border-radius: 6px; font-size: 15px; line-height: 1.55; color: var(--text-secondary); margin-top: 4px; }
+  .summary-box strong { color: var(--primary); }
+</style>
+</head>
+<body>
+<div class="content-area">
+  <div class="section-tag">Confirmatory Results</div>
+  <div class="slide-title">验证性分析 · 内隐偏见 (IAT)</div>
+
+  <div class="finding-stack">
+    <div class="finding supported">
+      <div class="icon-badge">✓</div>
+      <div class="f-content">
+        <div class="f-title">数据支持 · 性别主效应</div>
+        <div class="f-desc">男性 (<em>M</em> = 0.38) &gt; 女性 (<em>M</em> = 0.28) 内隐亲富偏见</div>
+        <div class="f-stat"><em>F</em>(1, 755) = 8.92, <em>p</em> = .003, η²<sub>p</sub> = .012</div>
+      </div>
+    </div>
+    <div class="finding rejected">
+      <div class="icon-badge">✗</div>
+      <div class="f-content">
+        <div class="f-title">不支持 H1 · 收入未调节</div>
+        <div class="f-desc">个人收入水平对内隐亲富偏见的调节效应不显著</div>
+        <div class="f-stat"><em>F</em>(1, 755) = 0.94, <em>p</em> = .332；收入 × 性别交互 ns</div>
+      </div>
+    </div>
+    <div class="finding rejected">
+      <div class="icon-badge">✗</div>
+      <div class="f-content">
+        <div class="f-title">不支持 H2 · 三方交互 ns</div>
+        <div class="f-desc">性别 × 收入 × 教育水平交互不显著</div>
+        <div class="f-stat"><em>F</em>(1, 755) = 1.52, <em>p</em> = .218</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="summary-box">
+    <strong>小结：</strong> 性别差异具备稳健性，但 SES 对内隐态度的调节作用未被验证。内隐偏见可能形成更早、更固化，对个人社会经济经历不敏感。
+  </div>
+</div>
+<div class="page-number">06</div>
+</body>
+</html>

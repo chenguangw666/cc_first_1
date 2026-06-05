@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>04 · 研究背景</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../shared/tokens.css">
+<style>
+  .content-area { gap: 12px; justify-content: center; }
+  .bg-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .bg-item { background: var(--bg-card); border-radius: 6px; padding: 20px 24px; box-shadow: 0 1px 3px var(--shadow); position: relative; padding-left: 60px; }
+  .bg-item .icon-box {
+    position: absolute; left: 18px; top: 20px;
+    width: 28px; height: 28px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+    font-size: 13px;
+  }
+  .bg-item.one .icon-box { background: var(--accent-light); color: var(--accent); }
+  .bg-item.two .icon-box { background: var(--gold-light); color: #b89447; }
+  .bg-item.three .icon-box { background: var(--sage-soft); color: var(--sage); }
+  .bg-item.four .icon-box { background: #e0e7ff; color: #5a6ba0; }
+  .bg-item h4 { font-size: 16px; font-weight: 600; color: var(--primary); margin-bottom: 4px; }
+  .bg-item p { font-size: 15px; line-height: 1.55; color: var(--text-secondary); }
+</style>
+</head>
+<body>
+<div class="content-area">
+  <div class="section-tag">Background</div>
+  <div class="slide-title">研究背景</div>
+
+  <div class="bg-grid">
+    <div class="bg-item one">
+      <div class="icon-box">✦</div>
+      <h4>普遍现象</h4>
+      <p>人类普遍对高社会地位个体持有积极评价，这种内隐偏好广泛存在于不同文化与社会环境中。</p>
+    </div>
+    <div class="bg-item two">
+      <div class="icon-box">✦</div>
+      <h4>性别差异</h4>
+      <p>男性更重视资源控制与社会地位竞争，其内隐态度可能对社会经济信息更为敏感。</p>
+    </div>
+    <div class="bg-item three">
+      <div class="icon-box">✦</div>
+      <h4>内隐偏见的功能</h4>
+      <p>内隐偏见在模糊情境下影响判断与决策，是理解社会不平等的关键认知机制。</p>
+    </div>
+    <div class="bg-item four">
+      <div class="icon-box">✦</div>
+      <h4>研究空白</h4>
+      <p>性别与个人 SES 如何共同调节内隐亲富偏见，尚缺乏系统的直接检验。</p>
+    </div>
+  </div>
+</div>
+<div class="page-number">04</div>
+</body>
+</html>

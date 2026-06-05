@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>08 · 隐性与显性的分歧</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../shared/tokens.css">
+<style>
+  .content-area { gap: 14px; justify-content: center; }
+  .diverge-stack { display: flex; flex-direction: column; gap: 12px; }
+  .diverge-item { display: flex; gap: 16px; align-items: flex-start; background: var(--bg-card); border-radius: 6px; padding: 18px 22px; box-shadow: 0 1px 3px var(--shadow); }
+  .diverge-item .d-num { flex-shrink: 0; width: 30px; height: 30px; border-radius: 50%; background: var(--accent-light); display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; color: var(--accent); }
+  .diverge-item .d-content { flex: 1; }
+  .diverge-item h4 { font-size: 16px; font-weight: 600; color: var(--primary); margin-bottom: 3px; }
+  .diverge-item p { font-size: 15px; line-height: 1.55; color: var(--text-secondary); }
+  .model-box { padding: 18px 22px; background: #f0ebe3; border-radius: 6px; border-left: 3px solid var(--gold); }
+  .model-box h4 { font-size: 16px; font-weight: 600; color: var(--primary); margin-bottom: 6px; }
+  .model-box p { font-size: 14px; line-height: 1.55; color: var(--text-secondary); }
+</style>
+</head>
+<body>
+<div class="content-area">
+  <div class="section-tag">Discussion Point</div>
+  <div class="slide-title">隐性与显性偏见的分歧</div>
+
+  <div class="diverge-stack">
+    <div class="diverge-item">
+      <div class="d-num">1</div>
+      <div class="d-content">
+        <h4>负相关关系</h4>
+        <p>IAT 上亲富程度越高的人，自我报告上反而更"平等"——两套测量捕获了不同层面的态度。</p>
+      </div>
+    </div>
+    <div class="diverge-item">
+      <div class="d-num">2</div>
+      <div class="d-content">
+        <h4>MODE 模型的解释</h4>
+        <p>自发性（内隐）态度 vs deliberative（外显）态度受控于不同加工程度——显性报告受到社会期许与自我呈现策略的调节。</p>
+      </div>
+    </div>
+    <div class="diverge-item">
+      <div class="d-num">3</div>
+      <div class="d-content">
+        <h4>文化压力与修正</h4>
+        <p>个体在公开表达时会参照社会规范对初始内隐反应进行修正，导致显性报告偏离真实内隐态度。</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="model-box">
+    <h4>📖 MODE 模型 (Motivation and Opportunity as Determinants)</h4>
+    <p>Fazio &amp; Towles-Schwen (1999) — 当个体有足够的动机和机会时，会抑制自动化的内隐反应，代之以经过审视的外显表达。女性可能在显性报告中有更强的动机去抵制亲富偏见的社会表达，从而产生性别效应逆转。</p>
+  </div>
+</div>
+<div class="page-number">08</div>
+</body>
+</html>

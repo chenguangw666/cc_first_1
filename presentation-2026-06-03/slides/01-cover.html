@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>01 · 封面</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../shared/tokens.css">
+<style>
+  body { background: var(--bg-dark); overflow: hidden; }
+  .bg-panel {
+    position: absolute; top: -40%; right: -20%;
+    width: 800px; height: 800px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(201,97,95,0.12) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .bg-panel-2 {
+    position: absolute; bottom: -30%; left: -10%;
+    width: 600px; height: 600px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(212,163,83,0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .accent-strip {
+    position: absolute; top: 0; left: 0; right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--accent) 0%, var(--gold) 50%, var(--accent) 100%);
+  }
+  .cover-wrap {
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 80px 100px;
+  }
+  .cover-label {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--accent-soft);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-bottom: 24px;
+  }
+  .cover-title {
+    font-size: 50px;
+    font-weight: 700;
+    color: #fff;
+    line-height: 1.25;
+    max-width: 900px;
+    letter-spacing: -0.01em;
+  }
+  .cover-title .highlight {
+    color: var(--gold);
+  }
+  .cover-sub {
+    font-size: 19px;
+    color: var(--text-on-dark-muted);
+    font-weight: 300;
+    line-height: 1.5;
+    margin-top: 20px;
+    max-width: 800px;
+  }
+  .cover-divider {
+    width: 50px;
+    height: 2px;
+    background: var(--accent);
+    margin: 32px 0;
+  }
+  .cover-meta {
+    font-size: 14px;
+    color: rgba(255,255,255,0.4);
+    line-height: 1.7;
+  }
+  .cover-meta strong {
+    color: rgba(255,255,255,0.65);
+    font-weight: 500;
+  }
+  .geometric {
+    position: absolute;
+    bottom: 60px; right: 80px;
+    width: 120px; height: 120px;
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 50%;
+    pointer-events: none;
+  }
+  .geometric::after {
+    content: "";
+    position: absolute; top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 60px; height: 60px;
+    border: 1px solid rgba(255,255,255,0.04);
+    border-radius: 50%;
+  }
+</style>
+</head>
+<body>
+
+<div class="accent-strip"></div>
+<div class="bg-panel"></div>
+<div class="bg-panel-2"></div>
+<div class="geometric"></div>
+
+<div class="cover-wrap">
+  <div class="cover-label">Journal Club · 组会汇报</div>
+  <div class="cover-title">
+    感知者性别与<span class="highlight">社会经济地位</span><br>
+    如何塑造内隐亲富偏见
+  </div>
+  <div class="cover-sub">
+    A Registered Report on How Implicit Pro-Rich Bias<br>
+    Is Shaped by the Perceiver's Gender and Socioeconomic Status
+  </div>
+  <div class="cover-divider"></div>
+  <div class="cover-meta">
+    <strong>Bradley D. Mattan</strong>, Jasmin Cloutier · 2020<br>
+    <em>Journal of Experimental Social Psychology</em>, 87, 103918
+  </div>
+</div>
+
+</body>
+</html>

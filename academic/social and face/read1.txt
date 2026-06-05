@@ -1,0 +1,100 @@
+IAT实验
+
+| **区块** | **试次数** | **任务内容** | **左手按键（E键）反应标签** | **右手按键（I键）反应标签** |
+| --- | --- | --- | --- | --- |
+| **区块 1** | 20 | 目标概念练习 | 高社会等级词汇 | 低社会等级词汇 |
+| **区块 2** | 20 | 属性概念练习 | 高吸引力面孔 | 低吸引力面孔 |
+| **区块 3** | 20 | 相容联想练习 | 高社会等级 或 高吸引力 | 低社会等级 或 低吸引力 |
+| **区块 4** | 40 | 相容联想测试 | 高社会等级 或 高吸引力 | 低社会等级 或 低吸引力 |
+| **区块 5** | 40 | 目标概念反转 | 低社会等级词汇 | 高社会等级词汇 |
+| **区块 6** | 20 | 不相容联想练习 | 低社会等级 或 高吸引力 | 高社会等级 或 低吸引力 |
+| **区块 7** | 40 | 不相容联想测试 | 低社会等级 或 高吸引力 | 高社会等级 或 低吸引力 |
+
+!image.png
+
+社会等级词汇：
+
+**社会等级可拆分：经济维度；职业声望维度；教育水平维度；社会顺位和权力维度**
+
+1、文献来源：The visibility of social class from facial cues.  （其中的实验1复制实验，附录里存在）
+
+区分维度：富人vs穷人  
+
+**穷人（Poor people）范畴包含以下词汇：**
+
+- Blue collar（蓝领）
+- Laborer（劳动者）
+- Poor（贫穷）
+- Worker（工人）
+- Working class（工人阶级）
+
+**富人（Rich people）范畴包含以下词汇：**
+
+- Bourgeois（资产阶级）
+- Professional（专业人士）
+- Rich（富有）
+- Upper class（上层阶级）
+- White collar（白领）
+
+2、A registered report on how implicit pro-rich bias is shaped by the perceiver’s gender and socioeconomic status
+
+**社会等级词汇列表**：
+
+- **高社会等级（富人）**：Wealthy（富存）、Affluent（富裕）、Prosperous（繁荣/昌盛）、Well Off（富裕）。
+- **低社会等级（穷人）**：Poor（贫穷）、Impoverished（贫困）、Broke（破产/身无分文）、Bankrupt（破产）。
+
+3、职业声望维度
+
+文献来源：
+
+（1）The Visibility of Social Class From Facial Cues（2017）：该研究明确将职业声望作为社会阶层的操作化定义之一。研究验证了面部线索引发的阶层印象会直接影响对目标人物职业录用适合度的评价。
+
+（2）The Implicit Association Between Pride and Social Status in Japan（2015）：该研究在内隐联想测验（IAT）中采用了职业声望词汇。
+
+很烂的文章：
+
+**高地位职业**：Diet member（国会议员）、government official（政府官员）、professor（教授）、medical doctor（医生）、prosecutor（检察官）。
+
+**低地位职业**：construction worker（建筑工人）、part-time worker（兼职人员）、coal miner（煤矿工人）、janitor（清洁工）、street vendor（街头小贩）。
+
+（3）Knowing Who's Boss: Implicit Perceptions of Status From the Nonverbal Expression of Pride（2009）：
+
+高社会等级：*Dominant*（支配的）、*Powerful*（有权力的）、*Leader*（领导者）、*Chief*（首领）、*Boss*（老板）。
+
+第社会等级：*Submissive*（顺从的）、*Subordinate*（下属）、*Follower*（追随者）、*Servant*（仆人）
+
+4、教育水平维度
+
+文献来源：
+
+（1）A registered report on how implicit pro-rich bias is shaped by the perceiver's gender and socioeconomic status（2020）：该研究将教育水平作为评估个体社会经济地位（SES）的核心自变量。研究将教育程度标准化为五个层级（从无高中文凭到研究生教育），并探讨了决策者自身的教育背景如何影响其对财富的内隐偏见。
+
+（2）Children's perceptions of social class discrimination: The role of age and situational factors in evaluating fairness（2024）：该研究采用儿童简版内隐联想测验（BIAT），将受试者父母的教育水平作为背景变量，通过“上层阶级（Upper Class）”与“下层阶级（Lower Class）”的自动化内隐联结，评估个体的社会阶层内隐偏见。
+
+上下阶层使用了图片
+
+5、社会顺位与权力维度
+
+文献来源：
+
+（1）Status, power, and intergroup relations: the personal is the societal（2016）：该文献论证了社会阶层包含资源权力和层级顺位。
+
+（2）Think Leader, Think White? Capturing and Weakening an Implicit Pro-White Leadership Bias（2014）：该实验在内隐联想测验中采用了管理层与下属等组织等级词汇。
+
+**高社会地位**由老板（boss）、主管（supervisor）、领导者（leader）、高管（executive）和权威（authority）等词汇代表。  
+
+**低社会地位**由助手（helper）、助理（assistant）、下属（subordinate）、辅助人员（aid）和追随者（follower）等词汇代表。
+
+（3）My general manager is warmer than department manager: Stereotypes about senior and junior high-power individuals and their influences on spontaneous trait inference（2022）：该研究在内隐联想测验中使用了代表高低权力顺位的具体职位等级词汇（如董事长、总经理、车间主任等）。
+
+组织权力：
+
+**高权力/高社会等级**：规定为**领导角色**。具体词汇包括：Boss（老板）、Supervisor（主管）、Leader（领导者）、Executive（高管）、Authority（权威）。  
+
+**低权力/低社会等级**：规定为**下属或辅助角色**。具体词汇包括：Subordinate（下属）、Follower（追随者）、Helper（助手）、Assistant（助理）、Aid（辅助人员）。
+
+经济财富：
+
+**高社会等级**：规定为**富人或上层阶级**。具体词汇包括：Upper-class（上层阶级）、Wealthy（富有的）、Affluent（富裕的）、Prosperous（繁荣的）、Well Off（有钱的）。  
+
+**低社会等级**：规定为**穷人或下层/工人阶级**。具体词汇包括：Lower-class（下层阶级）、Working-class（工人阶级）、Poor（贫穷的）、Impoverished（贫困的）、Broke（身无分文的）、Bankrupt（破产的）。

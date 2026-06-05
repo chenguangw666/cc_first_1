@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>07 · 探索性分析</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../shared/tokens.css">
+<style>
+  .content-area { gap: 14px; justify-content: center; }
+  .two-col { display: flex; gap: 16px; }
+  .explicit-box { flex: 1; padding: 22px 24px; border-radius: 6px; }
+  .explicit-box.finding { background: #f0f4eb; border: 1px solid #d5dfcd; }
+  .explicit-box.surprise { background: #faf0ef; border: 1px solid #f0d8d7; }
+  .explicit-box .eh { font-size: 14px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 8px; }
+  .explicit-box.finding .eh { color: var(--sage); }
+  .explicit-box.surprise .eh { color: var(--accent); }
+  .explicit-box .et { font-size: 17px; font-weight: 600; color: var(--primary); margin-bottom: 6px; line-height: 1.35; }
+  .explicit-box p { font-size: 15px; line-height: 1.55; color: var(--text-secondary); }
+  .explicit-box ul { list-style: none; padding: 0; margin-top: 8px; }
+  .explicit-box ul li { font-size: 14px; line-height: 1.55; padding: 3px 0 3px 16px; position: relative; color: var(--text-secondary); }
+  .explicit-box ul li::before { content: "–"; position: absolute; left: 0; font-weight: 700; }
+  .explicit-box.finding ul li::before { color: var(--sage); }
+  .explicit-box.surprise ul li::before { color: var(--accent); }
+  .note-box { padding: 14px 20px; background: #f0ebe3; border-radius: 6px; font-size: 15px; line-height: 1.55; color: var(--text-secondary); }
+  .note-box strong { color: var(--primary); }
+</style>
+</head>
+<body>
+<div class="content-area">
+  <div class="section-tag">Exploratory Results</div>
+  <div class="slide-title">探索性分析 · 显性偏见</div>
+
+  <div class="two-col">
+    <div class="explicit-box finding">
+      <div class="eh">✓ 性别效应逆转</div>
+      <div class="et">女性在自我报告中亲富偏见更强</div>
+      <p>与内隐测量的性别效应方向相反——显性测量捕获了不同的态度结构。</p>
+    </div>
+    <div class="explicit-box surprise">
+      <div class="eh">⚠ 三方交互显著</div>
+      <div class="et">性别 × 收入 × 教育调节显性偏见</div>
+      <ul>
+        <li>与隐性偏见的零结果形成鲜明对比</li>
+        <li>暗示内隐与外显态度的分离机制</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="note-box">
+    <strong>📌 关键发现：</strong> 隐性 vs 显性测量展现出<strong>相反</strong>的性别效应——男性在 IAT 上更亲富，但女性在自我报告上更亲富。这一模式暗示内隐与外显态度受不同心理机制调节，MODE 模型提供了一个可行的理论解释。
+  </div>
+</div>
+<div class="page-number">07</div>
+</body>
+</html>

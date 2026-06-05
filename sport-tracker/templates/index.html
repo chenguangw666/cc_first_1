@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>运动记录</title>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --c-bg:#1a1a2e;--c-surface:#16213e;--c-text:#eaeaea;--c-muted:#a0a0b0;
+  --c-button:#0f3460;--c-hover:#1a4a8a;--c-accent:#e25555;
+  --c-green:#6bcf7f;--c-teal:#4ecdc4;--c-orange:#f0ad4e;
+}
+body{
+  font-family:'Segoe UI',system-ui,-apple-system,sans-serif;
+  background:var(--c-bg);color:var(--c-text);
+  min-height:100vh;padding:20px;
+}
+.app{max-width:900px;margin:0 auto}
+header{text-align:center;margin-bottom:24px}
+header h1{font-size:24px;font-weight:300;letter-spacing:3px}
+header p{font-size:13px;color:var(--c-muted);margin-top:4px}
+
+/* Tabs */
+.tabs{display:flex;gap:0;margin-bottom:20px;border-radius:10px;overflow:hidden;
+  background:var(--c-surface);border:1px solid rgba(255,255,255,.06)}
+.tab{flex:1;padding:10px;text-align:center;cursor:pointer;font-size:14px;
+  color:var(--c-muted);transition:all .15s;border:none;background:transparent}
+.tab:hover{color:var(--c-text)}
+.tab.active{background:var(--c-accent);color:#fff;font-weight:600}
+.section{display:none}
+.section.active{display:block}
+
+/* Form card */
+.card{background:var(--c-surface);border-radius:14px;padding:20px;margin-bottom:16px}
+.card h3{font-size:14px;color:var(--c-muted);margin-bottom:14px;font-weight:500}
+.form-row{display:flex;gap:10px;flex-wrap:wrap;align-items:end}
+.form-group{display:flex;flex-direction:column;gap:4px}
+.form-group label{font-size:12px;color:var(--c-muted)}
+.form-group input,.form-group select{
+  padding:8px 12px;border-radius:8px;border:1px solid rgba(255,255,255,.1);
+  background:rgba(0,0,0,.3);color:var(--c-text);font-size:14px;outline:none;
+  transition:border-color .15s}
+.form-group input:focus,.form-group select:focus{border-color:var(--c-accent)}
+.form-group input[type=date],.form-group input[type=time]{min-width:130px}
+.form-group input[type=number]{min-width:80px}
+.form-group select{min-width:100px}
+.btn{padding:8px 20px;border-radius:8px;border:none;font-size:14px;font-weight:600;
+  cursor:pointer;transition:all .15s;background:var(--c-accent);color:#fff}
+.btn:hover{filter:brightness(1.12)}
+.btn:active{transform:scale(.96)}
+.btn-sm{padding:5px 12px;font-size:12px;background:rgba(255,255,255,.08);color:var(--c-muted)}
+.btn-sm:hover{background:rgba(255,255,255,.15);color:var(--c-text)}
+.btn-del{padding:4px 10px;font-size:11px;background:rgba(226,85,85,.2);color:var(--c-accent);border:none;border-radius:6px;cursor:pointer;transition:all .15s}
+.btn-del:hover{background:rgba(226,85,85,.4)}
+
+/* PB display */
+.pb-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px;margin-bottom:16px}
+.pb-card{background:rgba(255,255,255,.04);border-radius:10px;padding:14px;text-align:center}
+.pb-card .label{font-size:12px;color:var(--c-muted);margin-bottom:4px}
+.pb-card .value{font-size:22px;font-weight:300}
+.pb-card .date{font-size:11px;color:var(--c-muted);margin-top:4px}
+.pb-card .cat-s{color:var(--c-teal)}
+.pb-card .cat-e{color:var(--c-green)}
+.pb-card .cat-p{color:var(--c-orange)}
+
+/* Table */
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{padding:10px 8px;text-align:left;color:var(--c-muted);font-weight:500;border-bottom:1px solid rgba(255,255,255,.06)}
+td{padding:10px 8px;border-bottom:1px solid rgba(255,255,255,.04)}
+tr:hover td{background:rgba(255,255,255,.02)}
+tr td:last-child{text-align:right}
+.tag{display:inline-block;padding:2px 8px;border-radius:6px;font-size:11px}
+.tag-s{background:rgba(78,205,196,.15);color:var(--c-teal)}
+.tag-e{background:rgba(107,207,127,.15);color:var(--c-green)}
+.tag-p{background:rgba(240,173,78,.15);color:var(--c-orange)}
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <h1>运动记录</h1>
+    <p>记录你的每一次突破</p>
+  </header>
+
+  <div class="tabs">
+    <button class="tab active" data-tab="log">记录</button>
+    <button class="tab" data-tab="history">历史</button>
+  </div>
+
+  <!-- 记录 -->
+  <div class="section active" id="tab-log">
+    <div class="card">
+      <h3>选择训练类型</h3>
+      <div class="form-row">
+        <div class="form-group">
+          <label>类型</label>
+          <select id="selType">
+            <option value="strength">力量训练 (深蹲/卧推)</option>
+            <option value="endurance">耐力跑 (Yoyo)</option>
+            <option value="power">爆发力 (冲刺)</option>
+          </select>
+        </div>
+        <div class="form-group" id="fgExercise">
+          <label>动作</label>
+          <select id="selExercise">
+            <option value="squat">深蹲</option>
+            <option value="bench">卧推</option>
+          </select>
+        </div>
+        <div class="form-group" id="fgDistance" style="display:none">
+          <label>距离</label>
+          <select id="selDistance">
+            <option value="10m">10m</option>
+            <option value="15m">15m</option>
+            <option value="5+10m">5+10m</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label id="lblValue">重量 (kg)</label>
+          <input type="number" id="inputValue" step="0.1" min="0" placeholder="0">
+        </div>
+        <div class="form-group">
+          <label id="lblExtra">次数</label>
+          <input type="number" id="inputExtra" step="0.1" min="0" placeholder="0">
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>日期与时间</h3>
+      <div class="form-row">
+        <div class="form-group">
+          <label>日期</label>
+          <input type="date" id="inputDate">
+        </div>
+        <div class="form-group">
+          <label>时间</label>
+          <input type="time" id="inputTime">
+        </div>
+        <div class="form-group">
+          <label>备注</label>
+          <input type="text" id="inputNote" placeholder="可选" style="min-width:150px">
+        </div>
+        <button class="btn" id="btnSave">保存</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>历史最佳 (PB)</h3>
+      <div class="pb-grid" id="pbGrid"></div>
+    </div>
+  </div>
+
+  <!-- 历史 -->
+  <div class="section" id="tab-history">
+    <div class="card">
+      <div class="form-row" style="margin-bottom:12px">
+        <div class="form-group">
+          <label>筛选类型</label>
+          <select id="filterType">
+            <option value="all">全部</option>
+            <option value="strength">力量</option>
+            <option value="endurance">耐力</option>
+            <option value="power">爆发力</option>
+          </select>
+        </div>
+      </div>
+      <div class="table-wrap" id="historyTable">
+        <table>
+          <thead><tr>
+            <th>日期</th><th>时间</th><th>类型</th><th>项目</th><th>数值</th><th>备注</th><th></th>
+          </tr></thead>
+          <tbody id="historyBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const TYPE_LABELS = {strength:'力量', endurance:'耐力', power:'爆发力'};
+const EXERCISE_LABELS = {squat:'深蹲', bench:'卧推'};
+const DISTANCE_LABELS = {'10m':'10m', '15m':'15m', '5+10m':'5+10m'};
+
+function fmtDate(d) {
+  return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+}
+function fmtTime(d) {
+  return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');
+}
+
+// Init date/time
+document.getElementById('inputDate').value = fmtDate(new Date());
+document.getElementById('inputTime').value = fmtTime(new Date());
+
+// Type switch
+document.getElementById('selType').addEventListener('change', function() {
+  const t = this.value;
+  document.getElementById('fgExercise').style.display = t === 'strength' ? '' : 'none';
+  document.getElementById('fgDistance').style.display = t === 'power' ? '' : 'none';
+  const lblVal = document.getElementById('lblValue');
+  const lblExtra = document.getElementById('lblExtra');
+  if (t === 'strength') {
+    lblVal.textContent = '重量 (kg)';
+    lblExtra.textContent = '次数';
+  } else if (t === 'endurance') {
+    lblVal.textContent = '阶段 (level)';
+    lblExtra.textContent = '距离 (m)';
+  } else {
+    lblVal.textContent = '用时 (s)';
+    lblExtra.textContent = '备注';
+  }
+});
+
+// Save
+document.getElementById('btnSave').addEventListener('click', function() {
+  const type = document.getElementById('selType').value;
+  const record = {
+    type: type,
+    date: document.getElementById('inputDate').value,
+    time: document.getElementById('inputTime').value,
+    value: parseFloat(document.getElementById('inputValue').value) || 0,
+    extra: parseFloat(document.getElementById('inputExtra').value) || 0,
+    note: document.getElementById('inputNote').value || ''
+  };
+  if (type === 'strength') {
+    record.exercise = document.getElementById('selExercise').value;
+  }
+  if (type === 'power') {
+    record.distance = document.getElementById('selDistance').value;
+  }
+  if (!record.value && type !== 'endurance') { alert('请填写数值'); return; }
+  if (!record.date) { alert('请选择日期'); return; }
+
+  fetch('/api/records', {
+    method: 'POST',
+    headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify(record)
+  }).then(r => r.json()).then(() => {
+    document.getElementById('inputValue').value = '';
+    document.getElementById('inputExtra').value = '';
+    document.getElementById('inputNote').value = '';
+    loadRecords();
+    loadPB();
+  });
+});
+
+// Tabs
+document.querySelectorAll('.tab').forEach(tab => {
+  tab.addEventListener('click', function() {
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    this.classList.add('active');
+    document.getElementById('tab-' + this.dataset.tab).classList.add('active');
+    if (this.dataset.tab === 'history') loadRecords();
+  });
+});
+
+// Load history
+function loadRecords() {
+  fetch('/api/records').then(r => r.json()).then(records => {
+    const filter = document.getElementById('filterType').value;
+    if (filter !== 'all') records = records.filter(r => r.type === filter);
+    records.reverse();
+    const tbody = document.getElementById('historyBody');
+    tbody.innerHTML = records.map(r => {
+      let project = '';
+      if (r.type === 'strength') project = EXERCISE_LABELS[r.exercise] || r.exercise;
+      else if (r.type === 'power') project = DISTANCE_LABELS[r.distance] || r.distance;
+      else project = 'Yoyo';
+      let valStr = '';
+      if (r.type === 'strength') valStr = r.value + 'kg × ' + r.extra + '次';
+      else if (r.type === 'endurance') valStr = '阶段' + r.value + ' (快' + r.extra + 'm)';
+      else valStr = r.value + 's' + (r.extra ? ' (' + r.extra + ')' : '');
+      return '<tr><td>' + r.date + '</td><td>' + r.time + '</td>' +
+        '<td><span class="tag tag-' + r.type[0] + '">' + TYPE_LABELS[r.type] + '</span></td>' +
+        '<td>' + project + '</td><td>' + valStr + '</td><td>' + (r.note || '') + '</td>' +
+        '<td><button class="btn-del" onclick="delRec(' + r.id + ')">删除</button></td></tr>';
+    }).join('');
+  });
+}
+
+function delRec(id) {
+  if (!confirm('删除这条记录？')) return;
+  fetch('/api/records/' + id, {method: 'DELETE'}).then(() => { loadRecords(); loadPB(); });
+}
+
+// Load PB
+function loadPB() {
+  fetch('/api/pb').then(r => r.json()).then(pb => {
+    const grid = document.getElementById('pbGrid');
+    const entries = [];
+    if (pb.squat_pb) entries.push({label:'深蹲 PB', val:pb.squat_pb.value + 'kg', date:pb.squat_pb.date, cls:'cat-s'});
+    if (pb.bench_pb) entries.push({label:'卧推 PB', val:pb.bench_pb.value + 'kg', date:pb.bench_pb.date, cls:'cat-s'});
+    if (pb.endurance_pb) entries.push({label:'Yoyo PB', val:'阶段' + pb.endurance_pb.value, date:pb.endurance_pb.date, cls:'cat-e'});
+    if (pb['power_10m_pb']) entries.push({label:'10m PB', val:pb['power_10m_pb'].value + 's', date:pb['power_10m_pb'].date, cls:'cat-p'});
+    if (pb['power_15m_pb']) entries.push({label:'15m PB', val:pb['power_15m_pb'].value + 's', date:pb['power_15m_pb'].date, cls:'cat-p'});
+    if (pb['power_5+10m_pb']) entries.push({label:'5+10m PB', val:pb['power_5+10m_pb'].value + 's', date:pb['power_5+10m_pb'].date, cls:'cat-p'});
+    grid.innerHTML = entries.map(e =>
+      '<div class="pb-card"><div class="label">' + e.label + '</div><div class="value ' + e.cls + '">' + e.val + '</div><div class="date">' + e.date + '</div></div>'
+    ).join('');
+    if (!entries.length) grid.innerHTML = '<div style="color:var(--c-muted);font-size:13px;text-align:center;padding:20px">暂无数据，开始记录吧</div>';
+  });
+}
+
+// Filter
+document.getElementById('filterType').addEventListener('change', loadRecords);
+
+// Init
+loadPB();
+</script>
+</body>
+</html>

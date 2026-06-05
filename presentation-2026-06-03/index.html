@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>组会汇报 · 内隐亲富偏见</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 100%; height: 100%; overflow: hidden; background: #111; font-family: "Inter", system-ui, sans-serif; }
+
+  #stage {
+    position: absolute; top: 0; left: 0;
+    width: 100%; height: 100%;
+    display: flex; align-items: center; justify-content: center;
+    background: #1a1a1a;
+  }
+  #stage iframe {
+    border: none; border-radius: 4px;
+    transform-origin: center center;
+    box-shadow: 0 8px 48px rgba(0,0,0,0.5);
+  }
+
+  #counter {
+    position: fixed; bottom: 20px; right: 28px;
+    font-size: 13px; color: rgba(255,255,255,0.3);
+    font-family: 'Inter', monospace;
+    letter-spacing: 0.08em;
+    pointer-events: none; z-index: 100;
+  }
+
+  #progress-dots {
+    position: fixed; bottom: 22px; left: 50%;
+    transform: translateX(-50%);
+    display: flex; gap: 5px; z-index: 100;
+  }
+  .dot {
+    width: 5px; height: 5px; border-radius: 50%;
+    background: rgba(255,255,255,0.12);
+    transition: all 0.2s; cursor: pointer;
+  }
+  .dot.active {
+    background: var(--accent, #c9615f);
+    width: 18px; border-radius: 3px;
+  }
+
+  .nav-btn {
+    position: fixed; top: 50%; transform: translateY(-50%);
+    width: 40px; height: 40px; border: none; border-radius: 50%;
+    background: rgba(255,255,255,0.04); color: rgba(255,255,255,0.3);
+    font-size: 18px; cursor: pointer; z-index: 100;
+    display: flex; align-items: center; justify-content: center;
+    transition: all 0.15s;
+  }
+  .nav-btn:hover { background: rgba(255,255,255,0.1); color: #fff; }
+  .nav-btn.prev { left: 12px; }
+  .nav-btn.next { right: 12px; }
+
+  @media (max-width: 768px) { .nav-btn { display: none; } }
+</style>
+</head>
+<body>
+
+<div id="stage"><iframe id="slide-frame" loading="lazy"></iframe></div>
+<div id="progress-dots"></div>
+<div id="counter">1 / 14</div>
+<button class="nav-btn prev" id="prev-btn">←</button>
+<button class="nav-btn next" id="next-btn">→</button>
+
+<script>
+const SLIDES = [
+  { file: "slides/01-cover.html",     label: "封面" },
+  { file: "slides/02-outline.html",   label: "目录" },
+  { file: "slides/03-hypotheses.html",label: "研究假设" },
+  { file: "slides/04-background.html",label: "研究背景" },
+  { file: "slides/05-methods.html",   label: "研究方法" },
+  { file: "slides/06-implicit.html",  label: "验证性·隐性偏见" },
+  { file: "slides/07-explicit.html",  label: "探索性·显性偏见" },
+  { file: "slides/08-divergence.html",label: "隐性与显性分歧" },
+  { file: "slides/09-summary.html",   label: "主要发现总结" },
+  { file: "slides/10-lit-dialogue.html",label: "与文献对话" },
+  { file: "slides/11-contributions.html",label: "研究意义与贡献" },
+  { file: "slides/12-limitations.html",label: "不足与展望" },
+  { file: "slides/13-qa.html",        label: "讨论与提问" },
+  { file: "slides/14-closing.html",   label: "结语" },
+];
+
+const TOTAL = SLIDES.length;
+let current = 0;
+const frame = document.getElementById('slide-frame');
+const counter = document.getElementById('counter');
+const dots = document.getElementById('progress-dots');
+
+for (let i = 0; i < TOTAL; i++) {
+  const d = document.createElement('div');
+  d.className = 'dot'; d.dataset.idx = i;
+  d.addEventListener('click', () => goTo(i));
+  dots.appendChild(d);
+}
+
+function goTo(n) {
+  if (n < 0) n = 0; if (n >= TOTAL) n = TOTAL - 1;
+  current = n;
+  frame.src = SLIDES[current].file;
+  counter.textContent = (current + 1) + ' / ' + TOTAL;
+  document.title = (current + 1) + '/' + TOTAL + ' · ' + SLIDES[current].label;
+  document.querySelectorAll('.dot').forEach((d, i) => d.classList.toggle('active', i === current));
+}
+
+function scaleFrame() {
+  const W = 1280, H = 720;
+  const sx = window.innerWidth / W, sy = window.innerHeight / H;
+  const s = Math.min(sx, sy) * 0.93;
+  frame.style.width = W + 'px';
+  frame.style.height = H + 'px';
+  frame.style.transform = 'scale(' + s + ')';
+}
+
+window.addEventListener('resize', scaleFrame);
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'ArrowRight' || e.key === 'ArrowDown' || e.key === ' ') { e.preventDefault(); goTo(current + 1); }
+  else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') { e.preventDefault(); goTo(current - 1); }
+  else if (e.key === 'Home') { e.preventDefault(); goTo(0); }
+  else if (e.key === 'End') { e.preventDefault(); goTo(TOTAL - 1); }
+  else if (e.key === 'p' || e.key === 'P') { e.preventDefault(); window.print(); }
+  else if (/^[1-9]$/.test(e.key)) { goTo(parseInt(e.key) - 1); }
+});
+
+document.getElementById('prev-btn').addEventListener('click', () => goTo(current - 1));
+document.getElementById('next-btn').addEventListener('click', () => goTo(current + 1));
+
+goTo(0);
+scaleFrame();
+</script>
+
+</body>
+</html>

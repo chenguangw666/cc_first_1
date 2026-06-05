@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>05 · 研究方法</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../shared/tokens.css">
+<style>
+  .content-area { gap: 16px; justify-content: center; }
+  .methods-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; }
+  .method-card {
+    background: var(--bg-card); border-radius: 6px; padding: 24px;
+    box-shadow: 0 1px 3px var(--shadow);
+  }
+  .method-card .m-icon { font-size: 22px; margin-bottom: 10px; }
+  .method-card h4 { font-size: 17px; font-weight: 600; color: var(--primary); margin-bottom: 10px; }
+  .method-card ul { list-style: none; padding: 0; }
+  .method-card ul li { font-size: 14px; line-height: 1.55; padding: 4px 0; color: var(--text-secondary); padding-left: 14px; position: relative; }
+  .method-card ul li::before { content: "–"; position: absolute; left: 0; color: var(--accent); }
+  .sample-row { display: flex; gap: 16px; }
+  .sample-box { flex: 1; text-align: center; padding: 16px; border-radius: 6px; background: var(--bg-card); box-shadow: 0 1px 3px var(--shadow); }
+  .sample-box .n { font-size: 38px; font-weight: 700; color: var(--accent); line-height: 1; }
+  .sample-box .desc { font-size: 14px; color: var(--text-secondary); margin-top: 6px; }
+</style>
+</head>
+<body>
+<div class="content-area">
+  <div class="section-tag">Methods</div>
+  <div class="slide-title">研究方法</div>
+
+  <div class="methods-grid">
+    <div class="method-card">
+      <div class="m-icon">📊</div>
+      <h4>数据来源: AIID</h4>
+      <ul>
+        <li>态度、身份与个体差异研究</li>
+        <li>公开数据集</li>
+        <li>含人口统计学变量</li>
+      </ul>
+    </div>
+    <div class="method-card">
+      <div class="m-icon">⚡</div>
+      <h4>内隐测量: IAT</h4>
+      <ul>
+        <li>对"富人 vs 穷人"态度</li>
+        <li>D 分数指标</li>
+        <li>越高 → 越亲富</li>
+      </ul>
+    </div>
+    <div class="method-card">
+      <div class="m-icon">📝</div>
+      <h4>外显测量</h4>
+      <ul>
+        <li>自我报告问卷</li>
+        <li>社会距离评价</li>
+        <li>刻板印象评估</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="sample-row">
+    <div class="sample-box">
+      <div class="n">175</div>
+      <div class="desc">试点样本 (Pilot)</div>
+    </div>
+    <div class="sample-box">
+      <div class="n">767</div>
+      <div class="desc">验证样本 (Confirmatory)</div>
+    </div>
+  </div>
+</div>
+<div class="page-number">05</div>
+</body>
+</html>
